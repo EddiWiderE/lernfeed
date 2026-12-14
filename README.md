@@ -25,6 +25,7 @@ Der Lernstand liegt nur auf dem Gerät. Unter „Ich“ lässt er sich als Datei
 | Simulationen | `public/labor/ttd-labor.html` | TTD-Labor (9 Modi), Kopie aus dem Studienordner |
 | Abbildungen | `public/figs/` | aus `figs.py` der TTD-Zusammenfassung |
 | iOS/macOS | `ios/` | native SwiftUI-Version mit denselben Inhalten (siehe `ios/README.md`) |
+| Android | `android/` | Capacitor-Hülle um die Web-App |
 
 ## Entwickeln
 
@@ -61,3 +62,10 @@ Formeln stehen in `$...$` (inline) oder `$$...$$` (abgesetzt). Der Lernstand hä
 ## Veröffentlichen
 
 Jeder Push auf `main` baut die Seite mit GitHub Actions und veröffentlicht sie auf GitHub Pages. Einmalig nötig: Settings → Pages → Source: **GitHub Actions**.
+
+## Native Apps
+
+- **iPhone, iPad, Mac:** SwiftUI-App in `ios/`, Anleitung für Xcode, TestFlight und App Store in [`ios/README.md`](ios/README.md). Jeder Push prüft mit GitHub Actions (macOS), dass sie kompiliert und im iPhone-Simulator startet.
+- **Android:** Jeder Push baut eine Test-APK (Actions → „Android-APK bauen“ → Artifacts → `lernfeed-debug-apk`). Auf dem Handy installieren: APK öffnen und „Unbekannte Apps installieren“ erlauben. Lokal: `npm run android` öffnet das Projekt in Android Studio (Node ab 24). Für den Play Store: in Android Studio *Build → Generate Signed App Bundle*, einmalig 25 $ Entwicklergebühr.
+
+Der Lernstand-Export ist in Web, iOS und Android dasselbe JSON-Format und lässt sich zwischen ihnen mitnehmen.
