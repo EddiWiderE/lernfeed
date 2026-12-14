@@ -20,6 +20,7 @@ struct LaborView: View {
                                 Image(systemName: "waveform.path.ecg").font(.system(size: 20)).foregroundStyle(Theme.cold)
                                 Text(lab.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.ink)
                                     .multilineTextAlignment(.leading)
+                                    .lineLimit(2).minimumScaleFactor(0.75)
                                 Text(lab.ref).font(.system(size: 12)).foregroundStyle(Theme.ink3)
                             }
                             .padding(14)

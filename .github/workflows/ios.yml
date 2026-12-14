@@ -44,7 +44,7 @@ jobs:
           APP=$(find ios/build/Build/Products -name "Lernfeed.app" -type d | head -1)
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for v in "start:" "karte:-autostart" "kurs:-tab 1" "labor:-tab 2" "ich:-tab 3"; do
+          for v in "start:" "karte:-autostart" "kurs:-tab 1" "labor:-tab 2" "ich:-tab 3" "sim:-tab 2 -sim zustand" "formeln:-tab 2 -sim kreisprozess"; do
             name=${v%%:*}; args=${v#*:}
             xcrun simctl terminate "$UDID" de.eddiwider.lernfeed || true
             xcrun simctl launch "$UDID" de.eddiwider.lernfeed $args
@@ -58,5 +58,5 @@ jobs:
         if: always()
         with:
           name: screenshots
-          path: ios/../shots/*.png
+          path: shots/*.png
           if-no-files-found: ignore

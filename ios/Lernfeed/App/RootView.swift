@@ -25,6 +25,7 @@ struct RootView: View {
             // Für Screenshots im CI: -tab 1 öffnet direkt den Kurs-Tab usw.
             let a = ProcessInfo.processInfo.arguments
             if let i = a.firstIndex(of: "-tab"), i + 1 < a.count, let t = Int(a[i + 1]) { tab = t }
+            if let i = a.firstIndex(of: "-sim"), i + 1 < a.count { simMode = a[i + 1] }
         }
     }
 }
