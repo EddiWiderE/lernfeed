@@ -74,6 +74,15 @@ export function buildSession(o: SessionOptions): Card[] {
       out.push(take(c));
     }
   }
+  // 5. Großer Rückstand und kaum Wiederholungen: Runde mit weiteren neuen Karten auffüllen (höchstens doppeltes Limit)
+  if (out.length < o.size && o.mode !== 'new') {
+    for (const c of newAvail) {
+      if (out.length >= o.size || n >= newMax * 2) break;
+      if (picked.has(c.id)) continue;
+      out.push(take(c));
+      if (c.type !== 'explain') n++;
+    }
+  }
   return out;
 }
 
