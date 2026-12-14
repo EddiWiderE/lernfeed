@@ -116,5 +116,86 @@
   "explain": "Siede- und Taulinie laufen im kritischen Punkt zusammen.",
   "ref": "V13",
   "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-ueberhitzt",
+  "type": "mc",
+  "prompt": "Wasserdampf mit $1\\,\\mathrm{bar}$ und $150\\,{}^\\circ\\mathrm{C}$. Welcher Zustand liegt vor?",
+  "options": [
+   "siedende Flüssigkeit",
+   "Nassdampf",
+   "gesättigter Dampf",
+   "überhitzter Dampf"
+  ],
+  "correct": 3,
+  "explain": "Bei $1\\,\\mathrm{bar}$ siedet Wasser bei etwa $99{,}6\\,{}^\\circ\\mathrm{C}$. Darüber ist es überhitzter Dampf.",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-ueberkritisch",
+  "type": "mc",
+  "prompt": "Was gilt für ein **überkritisches Fluid** ($p > p_K$, $T > T_K$)?",
+  "options": [
+   "Es ist immer flüssig",
+   "Es gibt keine Unterscheidung zwischen flüssig und gasförmig",
+   "Es ist Nassdampf mit $x = 0{,}5$",
+   "Es kann nicht existieren"
+  ],
+  "correct": 1,
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-isotherm_nd",
+  "type": "mc",
+  "prompt": "Wasser wird bei konstantem Druck im Nassdampfgebiet weiter verdampft. Was macht die Temperatur?",
+  "options": [
+   "steigt",
+   "sinkt",
+   "bleibt konstant",
+   "springt auf $T_K$"
+  ],
+  "correct": 2,
+  "explain": "Im Nassdampfgebiet sind $p$ und $T$ gekoppelt: Isobare Verdampfung ist zugleich isotherm.",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-dampfdruck",
+  "type": "flash",
+  "prompt": "Wofür steht die **Dampfdruckkurve**, und wo beginnt und endet sie?",
+  "answer": "Sie gibt zu jeder Temperatur den Sättigungsdruck an (Gleichgewicht flüssig–gasförmig). Sie beginnt im **Tripelpunkt** und endet im **kritischen Punkt**. Jedes Fluid hat seine eigene.",
+  "ref": "V13 · Abb. 13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-anwendung",
+  "type": "mc",
+  "prompt": "Wo spielt Verdampfen und Kondensieren eine zentrale Rolle?",
+  "options": [
+   "nur in Kühlschränken",
+   "in Dampfkraftwerken, Kühlschränken und Wärmepumpen",
+   "nur bei Gasturbinen",
+   "nur bei inkompressiblen Stoffen"
+  ],
+  "correct": 1,
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-tripel",
+  "type": "mc",
+  "prompt": "Bei welcher Temperatur liegt der **Tripelpunkt** von Wasser?",
+  "options": [
+   "$0\\,{}^\\circ\\mathrm{C}$",
+   "$0{,}01\\,{}^\\circ\\mathrm{C}$",
+   "$-273{,}15\\,{}^\\circ\\mathrm{C}$",
+   "$4\\,{}^\\circ\\mathrm{C}$"
+  ],
+  "correct": 1,
+  "explain": "$273{,}16\\,\\mathrm{K}$, bei rund $6{,}1\\,\\mathrm{mbar}$. Fixpunkt der Kelvin-Skala.",
+  "ref": "V2 · V13",
+  "chapter": "k7"
  }
 ]

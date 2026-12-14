@@ -4,7 +4,7 @@
   import { buildSession } from '../lib/session';
   import { grade as commitGrade, isNew } from '../lib/scheduler';
   import { app, save, dayKey, streak } from '../lib/store.svelte';
-  import { courseById } from '../lib/content';
+  import { courseById, cardIndex } from '../lib/content';
   import type { Card, Grade } from '../lib/types';
 
   interface Props {
@@ -42,7 +42,11 @@
 
   function start() {
     commitAll();
-    const cards = buildSession({
+    // Vorschau einzelner Karten über die Adresse, z. B. #karte=ttd1-k3-feder (zum Prüfen von Inhalten)
+    const preview = location.hash.startsWith('#karte=')
+      ? location.hash.slice(7).split(',').map((id) => cardIndex[decodeURIComponent(id)]).filter(Boolean)
+      : null;
+    const cards = preview?.length ? preview : buildSession({
       course: app.settings.course,
       size: app.settings.sessionSize,
       newMax: app.settings.newPerSession,

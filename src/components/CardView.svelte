@@ -67,9 +67,7 @@
   }
 
   function fmt(x: number): string {
-    const a = Math.abs(x);
-    const digits = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : 3;
-    return x.toLocaleString('de-DE', { maximumFractionDigits: digits }).replace('-', '−');
+    return x.toLocaleString('de-DE', { maximumSignificantDigits: 5 }).replace('-', '−');
   }
 
   // Ergebnis korrigieren, wenn die Eingabe nur ein Tippfehler war (Feed übernimmt die letzte Bewertung)

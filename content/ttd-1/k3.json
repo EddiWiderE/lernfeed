@@ -348,5 +348,78 @@
   "explain": "$T_2 = \\kappa\\,T_{zu}$, unabhängig von Druck und Volumen.",
   "ref": "V5 · Kap. 3.7",
   "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-rad_du",
+  "type": "numeric",
+  "given": "Radfahrer: $M = 85\\,\\mathrm{kg}$ (Fahrer + Rad). Nur $25\\,\\%$ der abgegebenen inneren Energie werden Arbeit. In der Ebene gibt er $|L| = 500\\,\\mathrm{kJ}$ ab.",
+  "prompt": "Änderung der spezifischen inneren Energie $\\Delta u$? (in kJ/kg)",
+  "value": -23.529412,
+  "unit": "kJ/kg",
+  "tol": 0.01,
+  "explain": "$M\\,\\Delta u = -\\frac{|L|}{0{,}25} = -2000\\,\\mathrm{kJ}$, also $\\Delta u = -2000/85 = -23{,}53\\,\\mathrm{kJ/kg}$.",
+  "ref": "GÜ 1 · A3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-rad_q",
+  "type": "numeric",
+  "given": "Gleicher Radfahrer: $\\Delta U = -2000\\,\\mathrm{kJ}$, abgegebene Arbeit $L = -500\\,\\mathrm{kJ}$.",
+  "prompt": "Wärme $Q_{12}$? (in kJ)",
+  "value": -1500.0,
+  "unit": "kJ",
+  "tol": 0.01,
+  "explain": "$Q = \\Delta U - L = -2000 + 500 = -1500\\,\\mathrm{kJ}$. Der größte Teil geht als Wärme an die Umgebung.",
+  "ref": "GÜ 1 · A3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-behaelter_m",
+  "type": "numeric",
+  "given": "Evakuierter Behälter $V = 1\\,\\mathrm{m^3}$ ist nach dem Füllen bei $1\\,\\mathrm{bar}$ und $T_2 = 420\\,\\mathrm{K}$ ($R = 287\\,\\mathrm{J/(kg\\,K)}$).",
+  "prompt": "Eingeströmte Masse? (in kg)",
+  "value": 0.8296,
+  "unit": "kg",
+  "tol": 0.01,
+  "explain": "$\\Delta M = \\frac{pV}{RT_2} = \\frac{10^5 \\cdot 1}{287 \\cdot 420}\\,\\mathrm{kg} = 0{,}830\\,\\mathrm{kg}$",
+  "ref": "Vorl.-begl. 13",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-kammer_dm",
+  "type": "numeric",
+  "given": "Kammer A ($0{,}1\\,\\mathrm{m^3}$, $M_L = 0{,}118\\,\\mathrm{kg}$ Luft, $20\\,{}^\\circ\\mathrm{C}$) wird adiabat aus einer Flasche mit $20\\,{}^\\circ\\mathrm{C}$ nachgefüllt und hat danach $60\\,{}^\\circ\\mathrm{C}$. $R = 288$, $c_v = 720\\,\\mathrm{J/(kg\\,K)}$.",
+  "prompt": "Eingeströmte Masse $\\Delta M$? (in g)",
+  "value": 61.1,
+  "unit": "g",
+  "tol": 0.015,
+  "explain": "1. HS instationär: $(M_L + \\Delta M)\\,c_v T_{A2} - M_L c_v T_{A1} = \\Delta M\\,c_p T_{Fl}$\n$\\Delta M = \\frac{M_L c_v (T_{A1} - T_{A2})}{c_v (T_{A2} - T_{Fl}) - R\\,T_{Fl}} = 0{,}0611\\,\\mathrm{kg}$",
+  "hint": "Die einströmende Masse bringt $h = c_p T_{Fl}$ mit, nicht $u$.",
+  "ref": "GÜ 2 · A6",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-kammer_p",
+  "type": "numeric",
+  "given": "Wie oben: Kammer A enthält danach $0{,}1791\\,\\mathrm{kg}$ Luft bei $60\\,{}^\\circ\\mathrm{C}$ in $0{,}1\\,\\mathrm{m^3}$ ($R = 288$).",
+  "prompt": "Druck $p_{A2}$? (in bar)",
+  "value": 1.718414,
+  "unit": "bar",
+  "tol": 0.01,
+  "explain": "$p = \\frac{MRT}{V} = \\frac{0{,}1791 \\cdot 288 \\cdot 333{,}15}{0{,}1}\\,\\mathrm{Pa} = 1{,}718\\,\\mathrm{bar}$",
+  "ref": "GÜ 2 · A6",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-kammer_t3",
+  "type": "numeric",
+  "given": "Danach gleichen Kammer A ($0{,}1791\\,\\mathrm{kg}$, $60\\,{}^\\circ\\mathrm{C}$) und Kammer B ($0{,}118\\,\\mathrm{kg}$, $20\\,{}^\\circ\\mathrm{C}$) ihre Temperatur adiabat aus.",
+  "prompt": "Mischtemperatur? (in °C)",
+  "value": 44.113093,
+  "unit": "{}^\\circ C",
+  "tol": 0.01,
+  "explain": "$T_3 = \\frac{M_A T_A + M_B T_B}{M_A + M_B}$ (gleiches $c_v$) $= 44{,}1\\,{}^\\circ\\mathrm{C}$",
+  "ref": "GÜ 2 · A6",
+  "chapter": "k3"
  }
 ]

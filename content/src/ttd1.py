@@ -532,6 +532,179 @@ SIM("sim_nassdampf", "nassdampf",
     "Siede- und Taulinie laufen im kritischen Punkt zusammen.", ref="V13")
 
 # =====================================================================================
+# Weitere Rechenhäppchen aus den Übungen (Teilschritte, Zahlen aus uebungen.py, gegen die Musterlösungen geprüft)
+ln = math.log
+
+chapter("k3")
+M = 85; du = -500e3 / (0.25 * M); Q = M * du + 500e3
+N("rad_du", "Radfahrer: $M = 85\\,\\mathrm{kg}$ (Fahrer + Rad). Nur $25\\,\\%$ der abgegebenen inneren Energie werden Arbeit. In der Ebene gibt er $|L| = 500\\,\\mathrm{kJ}$ ab.",
+  "Änderung der spezifischen inneren Energie $\\Delta u$? (in kJ/kg)", near(du / 1e3, -23.53, 0.001), "kJ/kg",
+  "$M\\,\\Delta u = -\\frac{|L|}{0{,}25} = -2000\\,\\mathrm{kJ}$, also $\\Delta u = -2000/85 = -23{,}53\\,\\mathrm{kJ/kg}$.", ref="GÜ 1 · A3")
+N("rad_q", "Gleicher Radfahrer: $\\Delta U = -2000\\,\\mathrm{kJ}$, abgegebene Arbeit $L = -500\\,\\mathrm{kJ}$.",
+  "Wärme $Q_{12}$? (in kJ)", near(Q / 1e3, -1500, 0.001), "kJ",
+  "$Q = \\Delta U - L = -2000 + 500 = -1500\\,\\mathrm{kJ}$. Der größte Teil geht als Wärme an die Umgebung.", ref="GÜ 1 · A3")
+k, R = 1.4, 287; dM = 1e5 * 1 / (R * 420)
+N("behaelter_m", "Evakuierter Behälter $V = 1\\,\\mathrm{m^3}$ ist nach dem Füllen bei $1\\,\\mathrm{bar}$ und $T_2 = 420\\,\\mathrm{K}$ ($R = 287\\,\\mathrm{J/(kg\\,K)}$).",
+  "Eingeströmte Masse? (in kg)", near(dM, 0.83, 0.003), "kg",
+  "$\\Delta M = \\frac{pV}{RT_2} = \\frac{10^5 \\cdot 1}{287 \\cdot 420}\\,\\mathrm{kg} = 0{,}830\\,\\mathrm{kg}$", ref="Vorl.-begl. 13")
+R, cv = 288, 720; ML = round(1e5 * 0.1 / (R * 293.15), 3)
+dM = round(ML * cv * (293.15 - 333.15) / (cv * (333.15 - 293.15) - R * 293.15), 4)
+pA2 = (ML + dM) * R * 333.15 / 0.1; T3 = (ML * 293.15 + (ML + dM) * 333.15) / (2 * ML + dM)
+N("kammer_dm", "Kammer A ($0{,}1\\,\\mathrm{m^3}$, $M_L = 0{,}118\\,\\mathrm{kg}$ Luft, $20\\,{}^\\circ\\mathrm{C}$) wird adiabat aus einer Flasche mit $20\\,{}^\\circ\\mathrm{C}$ nachgefüllt und hat danach $60\\,{}^\\circ\\mathrm{C}$. $R = 288$, $c_v = 720\\,\\mathrm{J/(kg\\,K)}$.",
+  "Eingeströmte Masse $\\Delta M$? (in g)", near(dM * 1e3, 61.1, 0.005), "g",
+  "1. HS instationär: $(M_L + \\Delta M)\\,c_v T_{A2} - M_L c_v T_{A1} = \\Delta M\\,c_p T_{Fl}$\n"
+  "$\\Delta M = \\frac{M_L c_v (T_{A1} - T_{A2})}{c_v (T_{A2} - T_{Fl}) - R\\,T_{Fl}} = 0{,}0611\\,\\mathrm{kg}$",
+  hint="Die einströmende Masse bringt $h = c_p T_{Fl}$ mit, nicht $u$.", tol=0.015, ref="GÜ 2 · A6")
+N("kammer_p", "Wie oben: Kammer A enthält danach $0{,}1791\\,\\mathrm{kg}$ Luft bei $60\\,{}^\\circ\\mathrm{C}$ in $0{,}1\\,\\mathrm{m^3}$ ($R = 288$).",
+  "Druck $p_{A2}$? (in bar)", near(pA2 / 1e5, 1.718, 0.006), "bar",
+  "$p = \\frac{MRT}{V} = \\frac{0{,}1791 \\cdot 288 \\cdot 333{,}15}{0{,}1}\\,\\mathrm{Pa} = 1{,}718\\,\\mathrm{bar}$", ref="GÜ 2 · A6")
+N("kammer_t3", "Danach gleichen Kammer A ($0{,}1791\\,\\mathrm{kg}$, $60\\,{}^\\circ\\mathrm{C}$) und Kammer B ($0{,}118\\,\\mathrm{kg}$, $20\\,{}^\\circ\\mathrm{C}$) ihre Temperatur adiabat aus.",
+  "Mischtemperatur? (in °C)", near(T3 - 273.15, 44.11, 0.003), "{}^\\circ C",
+  "$T_3 = \\frac{M_A T_A + M_B T_B}{M_A + M_B}$ (gleiches $c_v$) $= 44{,}1\\,{}^\\circ\\mathrm{C}$", ref="GÜ 2 · A6")
+
+chapter("k4")
+R = 8314 / 39.95; MB1 = 75e3 * 2.4 / (R * 300); VB2 = MB1 * R * 368 / 500e3
+N("argon_vb2", "Argon in Kammer B ($M = 2{,}883\\,\\mathrm{kg}$, $R = 208{,}1\\,\\mathrm{J/(kg\\,K)}$) wird durch die Dichtscheibe auf $500\\,\\mathrm{kPa}$ verdichtet und hat danach $368\\,\\mathrm{K}$.",
+  "Volumen $V_{B2}$? (in m³)", near(VB2, 0.442, 0.003), "m^3",
+  "$V_{B2} = \\frac{MRT}{p} = \\frac{2{,}883 \\cdot 208{,}1 \\cdot 368}{500\\,000}\\,\\mathrm{m^3} = 0{,}442\\,\\mathrm{m^3}$, also $V_{A2} = 1{,}958\\,\\mathrm{m^3}$.", ref="VÜ 2 · A1")
+R, cv = 287, 717.5; cp = R + cv; M = 5e5 * 0.02 / (R * 300); p2 = 1e5 + 1000 * g / 0.1
+T2 = (cv * 300 + p2 * 0.02 / M) / cp; dz = (M * R * T2 / p2 - 0.02) / 0.1
+N("zyl_p2", "Luft strömt aus einem Behälter in einen Zylinder ($A = 0{,}1\\,\\mathrm{m^2}$) mit Kolben ($20\\,\\mathrm{kg}$) und Gewicht ($980\\,\\mathrm{kg}$), $p_u = 1\\,\\mathrm{bar}$.",
+  "Druck im Zylinder, wenn der Kolben sich hebt? (in bar)", near(p2 / 1e5, 1.981, 0.001), "bar",
+  "$p_2 = p_u + \\frac{(M_K + M_G)\\,g}{A} = 1\\,\\mathrm{bar} + \\frac{1000 \\cdot 9{,}81}{0{,}1}\\,\\mathrm{Pa} = 1{,}981\\,\\mathrm{bar}$", ref="Vorl.-begl. 12")
+N("zyl_t2", "Wie oben: $0{,}02\\,\\mathrm{m^3}$ Luft (5 bar, 300 K, $M = 0{,}1161\\,\\mathrm{kg}$) strömen adiabat über und schieben den Kolben bei $p_2 = 1{,}981\\,\\mathrm{bar}$ hoch ($c_v = 717{,}5$, $R = 287$).",
+  "Endtemperatur $T_2$?", near(T2, 248.3, 0.002), "K",
+  "1. HS: $M c_v (T_2 - T_1) = -p_2 (V_2 - V_1)$ mit $V_2 = MRT_2/p_2$\n$\\Rightarrow T_2 = \\frac{c_v T_1 + p_2 V_1/M}{c_p} = 248{,}2\\,\\mathrm{K}$. Das Gas kühlt ab, obwohl der Vorgang adiabat ist.",
+  hint="Volumenänderungsarbeit bei konstantem Druck $p_2$, Endvolumen über das ideale Gas ausdrücken.", ref="Vorl.-begl. 12")
+Mm = 1e5 * 0.25e-3 / (287.1 * 283); T2 = 283 * 22 ** (0.78 / 1.78); Q = Mm * 718 * (1.78 - 1.4) / 0.78 * (T2 - 283)
+N("polytrop_q", "Luft ($0{,}25\\,\\mathrm{L}$, $1\\,\\mathrm{bar}$, $283\\,\\mathrm{K}$, $M = 0{,}3077\\,\\mathrm{g}$, $c_v = 718$) wird mit $n = 1{,}78$ auf $T_2 = 1096{,}6\\,\\mathrm{K}$ verdichtet.",
+  "Zugeführte Wärme $Q_{12}$? (in J)", near(Q, 87.6, 0.003), "J",
+  "$Q_{12} = M c_v \\frac{n - \\kappa}{n - 1}(T_2 - T_1) = 0{,}3077\\,\\mathrm{g} \\cdot 718 \\cdot \\frac{0{,}38}{0{,}78} \\cdot 813{,}6\\,\\mathrm{K} = 87{,}6\\,\\mathrm{J}$",
+  hint="Polytrope Wärme: $q_{12} = c_v \\frac{n - \\kappa}{n - 1}(T_2 - T_1)$", ref="GÜ 3 · A7")
+R = 4124.5; M = 80e5 * 1e-3 / (R * 278.15); Lt = -round(M, 5) * R * (453.15 - 278.15) * ln(1.5)
+N("stirling_m", "Stirling-Motor mit Wasserstoff ($R = 4{,}1245\\,\\mathrm{kJ/(kg\\,K)}$): $p_1 = 80\\,\\mathrm{bar}$, $t_1 = 5\\,{}^\\circ\\mathrm{C}$, $V_1 = 1000\\,\\mathrm{cm^3}$.",
+  "Gasmasse? (in g)", near(M * 1e3, 6.97, 0.002), "g",
+  "$M = \\frac{p_1 V_1}{R T_1} = \\frac{80 \\cdot 10^5 \\cdot 10^{-3}}{4124{,}5 \\cdot 278{,}15}\\,\\mathrm{kg} = 6{,}97\\,\\mathrm{g}$", ref="VÜ 3")
+N("stirling_l", "Gleicher Stirling-Motor: $M = 6{,}97\\,\\mathrm{g}$, Isothermen bei $278{,}15$ und $453{,}15\\,\\mathrm{K}$, Volumenverhältnis $V_1/V_2 = 1{,}5$, idealer Regenerator.",
+  "Arbeit pro Umlauf? (in J)", near(Lt, -2039.83, 0.002), "J",
+  "Nur die Isothermen tragen netto bei: $L_t = -M R\\,(T_3 - T_1) \\ln\\frac{V_1}{V_2} = -6{,}97\\,\\mathrm{g} \\cdot 4124{,}5 \\cdot 175 \\cdot \\ln 1{,}5 = -2040\\,\\mathrm{J}$", ref="VÜ 3")
+cv, R = 749, 287; kk = R / cv + 1; T1, T3 = 271.15, 298.15
+T2 = T1 * 2 ** (kk - 1); T4 = T3 / 2 ** (kk - 1); q41 = cv * (T1 - T4); q23 = cv * (T3 - T2); eps = q41 / (-q23 - q41)
+N("kaelte_t2", "Luft-Kältemaschine ($c_v = 749$, $R = 287\\,\\mathrm{J/(kg\\,K)}$): Luft mit $T_1 = 271{,}15\\,\\mathrm{K}$ wird isentrop von $0{,}4$ auf $0{,}2\\,\\mathrm{m^3/kg}$ verdichtet.",
+  "Temperatur $T_2$?", near(T2, 353.64, 0.002), "K",
+  f"$\\kappa = 1 + R/c_v = {de(kk, 3)}$, $T_2 = T_1 \\left(\\frac{{v_1}}{{v_2}}\\right)^{{\\kappa - 1}} = 271{{,}}15 \\cdot 2^{{0{{,}}383}} = 353{{,}}6\\,\\mathrm{{K}}$", ref="GÜ 3 · A9")
+N("kaelte_eps", "Gleiche Kältemaschine: $q_{41} = 31{,}87\\,\\mathrm{kJ/kg}$ werden aus dem Kühlraum aufgenommen, $q_{23} = -41{,}56\\,\\mathrm{kJ/kg}$ an die Umgebung abgegeben.",
+  "Leistungszahl $\\varepsilon_{KM}$?", near(eps, 3.29, 0.003), "",
+  "$\\varepsilon_{KM} = \\frac{q_{41}}{|q_{23}| - q_{41}} = \\frac{31{,}87}{41{,}56 - 31{,}87} = 3{,}29$. Nutzen ist die aufgenommene Wärme, Aufwand die Netto-Arbeit.", ref="GÜ 3 · A9")
+R, cp = 288, 1008; cv = cp - R; kk = cp / cv; T2 = 300 * 5 ** ((kk - 1) / kk); v1 = R * T2 / 5e5; p1 = R * 300 / v1
+q12 = cv * (T2 - 300); q31 = R * 300 * ln(1e5 / p1)
+N("kreis_p1", "Kreisprozess (Luft, $R = 288$, $c_v = 720$): $T_1 = 300\\,\\mathrm{K}$, $1 \\to 2$ isochor auf $5\\,\\mathrm{bar}$ und $T_2 = 475{,}1\\,\\mathrm{K}$.",
+  "Druck $p_1$? (in bar)", near(p1 / 1e5, 3.157, 0.002), "bar",
+  "Isochor: $\\frac{p_1}{p_2} = \\frac{T_1}{T_2}$, also $p_1 = 5 \\cdot \\frac{300}{475{,}1}\\,\\mathrm{bar} = 3{,}157\\,\\mathrm{bar}$", ref="GÜ 2 · A5")
+N("kreis_eta", "Gleicher Kreisprozess: $q_{12} = 126{,}1\\,\\mathrm{kJ/kg}$ (isochor zugeführt), $q_{31} = -99{,}3\\,\\mathrm{kJ/kg}$ (isotherm abgeführt), $2 \\to 3$ isentrop.",
+  "Thermischer Wirkungsgrad?", near((q12 + q31) / q12, 0.212, 0.01), "",
+  "$\\eta = \\frac{|l_t|}{q_{zu}} = \\frac{126{,}1 - 99{,}3}{126{,}1} = 0{,}212$", ref="GÜ 2 · A5")
+cv, R = 618, 411.9; kk = (cv + R) / cv; p1 = 5e5; p4 = p1 * (1 / 2.5) ** kk
+N("erfinder_p4", "Kreisprozess eines Erfinders ($c_v = 618$, $R = 411{,}9\\,\\mathrm{J/(kg\\,K)}$): $4 \\to 1$ isentrop, $p_1 = 5\\,\\mathrm{bar}$, $v_4 = 2{,}5\\,v_1$.",
+  "Druck $p_4$? (in bar)", near(p4 / 1e5, 1.086, 0.002), "bar",
+  f"$\\kappa = \\frac{{c_v + R}}{{c_v}} = {de(kk, 3)}$, $p_4 = p_1 \\left(\\frac{{v_1}}{{v_4}}\\right)^{{\\kappa}} = 5 \\cdot 0{{,}}4^{{{de(kk, 3)}}}\\,\\mathrm{{bar}} = 1{{,}}086\\,\\mathrm{{bar}}$", ref="GÜ 3 · A8")
+
+chapter("k5")
+M1c1, M2c2 = 6 * 2095, 1.5 * 4190
+Tm = (M1c1 * 400 + M2c2 * 300) / (M1c1 + M2c2); dS = M1c1 * ln(Tm / 400) + M2c2 * ln(Tm / 300)
+N("ausgleich_tm", "Kammer 1: $6\\,\\mathrm{kg}$, $c = 2{,}095\\,\\mathrm{kJ/(kg\\,K)}$, $400\\,\\mathrm{K}$. Kammer 2: $1{,}5\\,\\mathrm{kg}$, $c = 4{,}19\\,\\mathrm{kJ/(kg\\,K)}$, $300\\,\\mathrm{K}$. Adiabater Temperaturausgleich.",
+  "Endtemperatur $T_m$?", near(Tm, 366.67, 0.0005), "K",
+  "$T_m = \\frac{M_1 c_1 T_1 + M_2 c_2 T_2}{M_1 c_1 + M_2 c_2} = \\frac{12\\,570 \\cdot 400 + 6285 \\cdot 300}{18\\,855}\\,\\mathrm{K} = 366{,}67\\,\\mathrm{K}$", ref="VÜ 4 · A2")
+N("ausgleich_ds", "Gleicher Ausgleich: $M_1 c_1 = 12{,}57\\,\\mathrm{kJ/K}$ von $400$ auf $366{,}67\\,\\mathrm{K}$, $M_2 c_2 = 6{,}285\\,\\mathrm{kJ/K}$ von $300$ auf $366{,}67\\,\\mathrm{K}$.",
+  "Gesamte Entropieänderung (= erzeugte Entropie)? (in J/K)", near(dS, 167.5, 0.003), "J/K",
+  "$\\Delta S = M_1 c_1 \\ln\\frac{T_m}{T_1} + M_2 c_2 \\ln\\frac{T_m}{T_2} = -1093{,}7 + 1261{,}2 = 167{,}5\\,\\mathrm{J/K}$", ref="VÜ 4 · A2")
+M = 18; dSW = M * (4190 * ln(273 / 323) - 333e3 / 273 + 2050 * ln(268 / 273)); Q = M * (4190 * 50 + 333e3 + 2050 * 5)
+N("sole_dsw", "$18\\,\\mathrm{kg}$ Wasser mit $323\\,\\mathrm{K}$ werden zu Eis mit $268\\,\\mathrm{K}$. $c_{Fl} = 4{,}19$, $c_E = 2{,}05\\,\\mathrm{kJ/(kg\\,K)}$, Schmelzen bei $273\\,\\mathrm{K}$ mit $\\Delta h_S = 333\\,\\mathrm{kJ/kg}$.",
+  "Entropieänderung des Wassers? (in kJ/K)", near(dSW / 1e3, -35.3, 0.003), "kJ/K",
+  "Drei Teilstrecken: $\\Delta S = M\\left[c_{Fl}\\ln\\frac{273}{323} - \\frac{\\Delta h_S}{273} + c_E\\ln\\frac{268}{273}\\right] = 18\\,(-0{,}7046 - 1{,}2198 - 0{,}0379)\\,\\mathrm{kJ/K} = -35{,}3\\,\\mathrm{kJ/K}$",
+  hint="Den Phasenwechsel als eigene Teilstrecke bei $T_S = $ konst. rechnen: $\\Delta S = M\\,\\Delta h_S / T_S$.", ref="Vorl.-begl. 18")
+N("sole_sges", "Gleicher Vorgang: Wasser $\\Delta S_W = -35{,}3\\,\\mathrm{kJ/K}$, abgegebene Wärme $|Q| = 9{,}95\\,\\mathrm{MJ}$ an ein großes Solebad mit $268\\,\\mathrm{K}$.",
+  "Erzeugte Entropie insgesamt? (in kJ/K)", near((dSW + Q / 268) / 1e3, 1.8, 0.05), "kJ/K",
+  "$\\Delta S_{Sole} = 9950/268 = 37{,}1\\,\\mathrm{kJ/K}$, $S_{\\mathrm{irr}} = 37{,}1 - 35{,}3 = 1{,}8\\,\\mathrm{kJ/K} > 0$", tol=0.04, ref="Vorl.-begl. 18")
+R, cv = 208.11, 310.6; v1 = R * 300 / 1e5; n = ln(1 / 3) / ln(0.285 / v1)
+N("argon_n", "Argon ($R = 208{,}11\\,\\mathrm{J/(kg\\,K)}$): $1\\,\\mathrm{bar}$, $300\\,\\mathrm{K}$ → $3\\,\\mathrm{bar}$, $v_2 = 0{,}285\\,\\mathrm{m^3/kg}$, polytrop.",
+  "Polytropenexponent $n$?", near(n, 1.40, 0.003), "",
+  "$v_1 = RT_1/p_1 = 0{,}6243\\,\\mathrm{m^3/kg}$, $n = \\frac{\\ln(p_1/p_2)}{\\ln(v_2/v_1)} = \\frac{\\ln(1/3)}{\\ln(0{,}285/0{,}6243)} = 1{,}40$. Mit $\\kappa = 1{,}67$ heißt das Verdichtung mit Wärmeabfuhr.", ref="GÜ 4 · A11")
+R, kk = 287, 1.4; cp = R * kk / (kk - 1); V = 0.1; T1 = 293; M1 = 1e5 * V / (R * T1)
+T2A = T1 * 0.5 ** ((kk - 1) / kk); MA = 0.5e5 * V / (R * T2A); MB = M1 - MA; T2B = 0.5e5 * V / (R * MB)
+N("flasche_ta", "Zwei adiabate Flaschen je $0{,}1\\,\\mathrm{m^3}$: A mit Luft bei $1\\,\\mathrm{bar}$ und $293\\,\\mathrm{K}$, B leer. Ventil auf bis zum Druckausgleich ($0{,}5\\,\\mathrm{bar}$).",
+  "Temperatur des Gases, das in A bleibt?", near(T2A, 240.36, 0.001), "K",
+  "Das Gas in A expandiert isentrop: $T_{2,A} = 293 \\cdot 0{,}5^{0{,}2857}\\,\\mathrm{K} = 240{,}4\\,\\mathrm{K}$", hint="Welcher Teil des Gases erfährt einen reversiblen Prozess?", ref="Vorl.-begl. 21")
+N("flasche_tb", "Wie oben: Gesamtmasse $0{,}1189\\,\\mathrm{kg}$, in A bleiben $0{,}0725\\,\\mathrm{kg}$ bei $240{,}36\\,\\mathrm{K}$, Endruck in B $0{,}5\\,\\mathrm{bar}$ ($R = 287$).",
+  "Temperatur in Flasche B?", near(T2B, 375.16, 0.002), "K",
+  "$M_B = 0{,}1189 - 0{,}0725 = 0{,}0464\\,\\mathrm{kg}$, $T_{2,B} = \\frac{p V}{M_B R} = 375{,}2\\,\\mathrm{K}$. Alternativ über $U_1 = U_{2,A} + U_{2,B}$.", tol=0.012, ref="Vorl.-begl. 21")
+R, kk = 287, 1.4; cv = R / (kk - 1); cp = kk * R / (kk - 1); MT = 1e5 * 5 / R; dM = cv * (MT - 298) / (cp * 298); T2 = MT / (1 + dM)
+N("rest_dm", "Behälter $5\\,\\mathrm{m^3}$ mit $1\\,\\mathrm{kg}$ Luft bei $298\\,\\mathrm{K}$. Umgebungsluft ($1\\,\\mathrm{bar}$, $298\\,\\mathrm{K}$) strömt adiabat bis zum Druckausgleich ein ($R = 287$, $\\kappa = 1{,}4$).",
+  "Eingeströmte Masse $\\Delta M$? (in kg)", near(dM, 3.46, 0.002), "kg",
+  "1. HS: $M_2 c_v T_2 = M_1 c_v T_1 + \\Delta M\\,c_p T_\\infty$ und $M_2 T_2 = \\frac{p_\\infty V}{R} = 1742\\,\\mathrm{kg\\,K}$\n$\\Rightarrow \\Delta M = \\frac{c_v (1742 - 298)}{c_p \\cdot 298} = 3{,}46\\,\\mathrm{kg}$",
+  hint="Zwei Gleichungen: Energiebilanz und ideales Gas im Endzustand. Das Produkt $M_2 T_2$ kennst du direkt.", ref="Vorl.-begl. 22")
+N("rest_t2", "Wie oben: Am Ende sind $4{,}46\\,\\mathrm{kg}$ Luft bei $1\\,\\mathrm{bar}$ im $5\\,\\mathrm{m^3}$-Behälter ($R = 287$).",
+  "Endtemperatur $T_2$?", near(T2, 390.6, 0.002), "K",
+  "$T_2 = \\frac{pV}{M_2 R} = \\frac{10^5 \\cdot 5}{4{,}46 \\cdot 287}\\,\\mathrm{K} = 390{,}6\\,\\mathrm{K}$", ref="Vorl.-begl. 22")
+R, kk = 287, 1.4; cp = R * kk / (kk - 1); T2s = 1073.15 * (1 / 4.5) ** ((kk - 1) / kk); T2 = T2s * math.exp(80 / cp); Pirr = 30 * cp * (T2 - 1073.15)
+N("gt_t2", "Gasturbine: isentrope Endtemperatur $T_{2^*} = 698{,}28\\,\\mathrm{K}$ bei $1\\,\\mathrm{bar}$. Durch Reibung steigt die Entropie um $\\Delta s = 0{,}08\\,\\mathrm{kJ/(kg\\,K)}$ ($c_p = 1004{,}5$).",
+  "Reale Endtemperatur $T_2$?", near(T2, 756.17, 0.001), "K",
+  "Auf derselben Isobare: $\\Delta s = c_p \\ln\\frac{T_2}{T_{2^*}}$, also $T_2 = 698{,}28 \\cdot e^{80/1004{,}5}\\,\\mathrm{K} = 756{,}2\\,\\mathrm{K}$", ref="GÜ 5 · A14")
+N("gt_p", "Gleiche Gasturbine: $\\dot{M} = 30\\,\\mathrm{kg/s}$, $T_1 = 1073{,}15\\,\\mathrm{K}$, $T_2 = 756{,}17\\,\\mathrm{K}$, $c_p = 1004{,}5\\,\\mathrm{J/(kg\\,K)}$, adiabat.",
+  "Leistung $P$? (in MW)", near(Pirr / 1e6, -9.55, 0.003), "MW",
+  "$P = \\dot{M} c_p (T_2 - T_1) = 30 \\cdot 1004{,}5 \\cdot (-316{,}98)\\,\\mathrm{W} = -9{,}55\\,\\mathrm{MW}$ (abgegeben)", ref="GÜ 5 · A14")
+V1 = 10e-3; T1, T2, T0 = 303.15, 273.15, 293.15; kk = 1005 / 718
+Q12 = 10e5 * V1 * T0 / T1 * (ln(10 / 2) + kk / (kk - 1) * ln(T2 / T1))
+N("revweg_q", "Luft: $10\\,\\mathrm{bar}$, $30\\,{}^\\circ\\mathrm{C}$, $10\\,\\mathrm{L}$ → $2\\,\\mathrm{bar}$, $0\\,{}^\\circ\\mathrm{C}$. Reversibel, Wärme nur mit der Umgebung bei $20\\,{}^\\circ\\mathrm{C}$ ($\\kappa = 1005/718$).",
+  "Mit der Umgebung getauschte Wärme $Q_{12}$? (in kJ)", near(Q12 / 1e3, 12.04, 0.003), "kJ",
+  "Reversibel heißt: Wärme nur bei $T_0$ tauschen, also $Q_{12} = T_0\\,(S_2 - S_1)$ mit\n$S_2 - S_1 = M\\left[c_p \\ln\\frac{T_2}{T_1} - R\\ln\\frac{p_2}{p_1}\\right]$ und $MR = p_1V_1/T_1$: $Q_{12} = 12{,}0\\,\\mathrm{kJ}$",
+  hint="$Q_{12} = T_0 \\Delta S$ gilt, weil $S_{\\mathrm{irr}} = 0$ und nur bei $T_0$ Wärme fließt.", tol=0.015, ref="GÜ 4 · A12")
+
+chapter("k6")
+M, R, cp = 0.5, 288, 1006; cv = cp - R; T2 = 293.15 + 36000 / (M * cv); Lmax = -M * (cv * (T2 - 293.15) - 293.15 * cv * ln(T2 / 293.15))
+N("ruehr_t2", "$0{,}5\\,\\mathrm{kg}$ Luft ($c_v = 718\\,\\mathrm{J/(kg\\,K)}$) im Umgebungszustand ($293{,}15\\,\\mathrm{K}$) wird in einem starren, adiabaten Behälter mit $10\\,\\mathrm{Wh}$ gerührt.",
+  "Endtemperatur?", near(T2, 393.43, 0.0005), "K",
+  "$10\\,\\mathrm{Wh} = 36\\,\\mathrm{kJ}$, $T_2 = T_U + \\frac{L}{M c_v} = 293{,}15 + \\frac{36\\,000}{0{,}5 \\cdot 718}\\,\\mathrm{K} = 393{,}4\\,\\mathrm{K}$", ref="GÜ 6 · A18")
+N("ruehr_lmax", "Gleiche Luft: $0{,}5\\,\\mathrm{kg}$ bei $393{,}43\\,\\mathrm{K}$, $v_2 = v_U$ (starr), Umgebung $293{,}15\\,\\mathrm{K}$, $c_v = 718$.",
+  "Maximal gewinnbare Arbeit (Exergie)? (in J, mit Vorzeichen)", near(Lmax, -5037, 0.003), "J",
+  "$L_{max} = -M\\left[c_v(T_2 - T_U) - T_U c_v \\ln\\frac{T_2}{T_U}\\right] = -5037\\,\\mathrm{J}$. Von 36 000 J kommen höchstens rund 14 % zurück.",
+  hint="$v_2 = v_U$: Volumen- und Druckterm fallen bei $s$ und $p_U(v_2 - v_U)$ weg.", ref="GÜ 6 · A18")
+RL = 8314 / 28.95; ML = 7e5 * 10 / (RL * 300) + 1e5 * 2 / (RL * 293); p2 = 1e5 + 30580 * g / 1.5
+N("hebe_m", "Pneumatische Hebevorrichtung: Behälter $10\\,\\mathrm{m^3}$ mit $7\\,\\mathrm{bar}$, $300\\,\\mathrm{K}$ und Zylinder $2\\,\\mathrm{m^3}$ mit Umgebungsluft ($1\\,\\mathrm{bar}$, $293\\,\\mathrm{K}$), $\\tilde M = 28{,}95\\,\\mathrm{kg/kmol}$.",
+  "Gesamte Luftmasse? (in kg)", near(ML, 83.63, 0.001), "kg",
+  "$R = 8314/28{,}95 = 287{,}2$, $M = \\frac{7 \\cdot 10^5 \\cdot 10}{287{,}2 \\cdot 300} + \\frac{10^5 \\cdot 2}{287{,}2 \\cdot 293} = 81{,}25 + 2{,}38 = 83{,}63\\,\\mathrm{kg}$", ref="VÜ 5")
+N("hebe_p2", "Gleiche Hebevorrichtung: Last $30\\,580\\,\\mathrm{kg}$ auf einem Kolben mit $1{,}5\\,\\mathrm{m^2}$, $p_U = 1\\,\\mathrm{bar}$.",
+  "Druck im Zylinder, damit die Last gehoben wird? (in bar)", near(p2 / 1e5, 2.99, 0.004), "bar",
+  "$p_2 = p_U + \\frac{Mg}{A} = 1\\,\\mathrm{bar} + \\frac{30\\,580 \\cdot 9{,}81}{1{,}5}\\,\\mathrm{Pa} = 3{,}00\\,\\mathrm{bar}$", ref="VÜ 5")
+R = 8314.3 / 44; kk = 1.3; cv = R / (kk - 1); v1 = 5; vu = R * 303 / 1e5
+Lmax = -2 * (cv * (273 - 303) - 303 * (cv * ln(273 / 303) + R * ln(v1 / vu)) + 1e5 * (v1 - vu))
+N("co2_lmax", "$2\\,\\mathrm{kg}$ CO$_2$ ($\\kappa = 1{,}3$, $R = 189\\,\\mathrm{J/(kg\\,K)}$) bei $273\\,\\mathrm{K}$ in $10\\,\\mathrm{m^3}$. Umgebung $303\\,\\mathrm{K}$, $1\\,\\mathrm{bar}$.",
+  "Exergie $L_{max}$? (in kJ, mit Vorzeichen)", near(Lmax / 1e3, -639.15, 0.003), "kJ",
+  "$L_{max} = -M\\left[(u_1 - u_u) - T_u(s_1 - s_u) + p_u(v_1 - v_u)\\right]$ mit $v_1 = 5$, $v_u = 0{,}5726\\,\\mathrm{m^3/kg}$\n$= -639{,}2\\,\\mathrm{kJ}$",
+  hint="Spezifische Entropie über $c_v \\ln\\frac{T_1}{T_u} + R \\ln\\frac{v_1}{v_u}$.", ref="Vorl.-begl. 24")
+QH, P, TH, TK = 700e3, -320e3, 1500, 268.15; QK = -QH - P; ev = TK * (-QK / TK - QH / TH)
+N("wkm_kalt", "Gleiche WKM ($700\\,\\mathrm{kW}$ aus $1500\\,\\mathrm{K}$, $|P| = 320\\,\\mathrm{kW}$), aber die Umgebung hat jetzt $-5\\,{}^\\circ\\mathrm{C}$.",
+  "Exergieverlust? (in kW)", near(ev / 1e3, 254.74, 0.002), "kW",
+  "$\\dot{E}x_V = T_u \\dot{S}_{\\mathrm{irr}} = 380 - 268{,}15 \\cdot \\frac{700}{1500} = 254{,}7\\,\\mathrm{kW}$. Mehr als bei $15\\,{}^\\circ\\mathrm{C}$, weil mit $T_u$ gewichtet wird.", ref="GÜ 6 · A17")
+
+chapter("k7")
+MC("ueberhitzt", "Wasserdampf mit $1\\,\\mathrm{bar}$ und $150\\,{}^\\circ\\mathrm{C}$. Welcher Zustand liegt vor?",
+   ["siedende Flüssigkeit", "Nassdampf", "gesättigter Dampf", "überhitzter Dampf"], 3,
+   "Bei $1\\,\\mathrm{bar}$ siedet Wasser bei etwa $99{,}6\\,{}^\\circ\\mathrm{C}$. Darüber ist es überhitzter Dampf.", ref="V13")
+MC("ueberkritisch", "Was gilt für ein **überkritisches Fluid** ($p > p_K$, $T > T_K$)?",
+   ["Es ist immer flüssig", "Es gibt keine Unterscheidung zwischen flüssig und gasförmig", "Es ist Nassdampf mit $x = 0{,}5$", "Es kann nicht existieren"], 1, None, ref="V13")
+MC("isotherm_nd", "Wasser wird bei konstantem Druck im Nassdampfgebiet weiter verdampft. Was macht die Temperatur?",
+   ["steigt", "sinkt", "bleibt konstant", "springt auf $T_K$"], 2,
+   "Im Nassdampfgebiet sind $p$ und $T$ gekoppelt: Isobare Verdampfung ist zugleich isotherm.", ref="V13")
+F("dampfdruck", "Wofür steht die **Dampfdruckkurve**, und wo beginnt und endet sie?",
+  "Sie gibt zu jeder Temperatur den Sättigungsdruck an (Gleichgewicht flüssig–gasförmig). Sie beginnt im **Tripelpunkt** und endet im **kritischen Punkt**. Jedes Fluid hat seine eigene.", ref="V13 · Abb. 13")
+MC("anwendung", "Wo spielt Verdampfen und Kondensieren eine zentrale Rolle?",
+   ["nur in Kühlschränken", "in Dampfkraftwerken, Kühlschränken und Wärmepumpen", "nur bei Gasturbinen", "nur bei inkompressiblen Stoffen"], 1, None, ref="V13")
+MC("tripel", "Bei welcher Temperatur liegt der **Tripelpunkt** von Wasser?",
+   ["$0\\,{}^\\circ\\mathrm{C}$", "$0{,}01\\,{}^\\circ\\mathrm{C}$", "$-273{,}15\\,{}^\\circ\\mathrm{C}$", "$4\\,{}^\\circ\\mathrm{C}$"], 1,
+   "$273{,}16\\,\\mathrm{K}$, bei rund $6{,}1\\,\\mathrm{mbar}$. Fixpunkt der Kelvin-Skala.", ref="V2 · V13")
+
+# =====================================================================================
 FORMULAS = [
     ("k1", "Kelvin und Celsius", r"T/\mathrm{K} = t/{}^\circ\mathrm{C} + 273{,}15"),
     ("k3", "1. HS, allgemein", r"\frac{\mathrm{d}E}{\mathrm{d}\tau} = \dot{Q} + P + \sum_k \dot{M}_k\left(h_k + \frac{w_k^2}{2} + g z_k\right)"),

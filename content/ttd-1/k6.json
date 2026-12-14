@@ -198,5 +198,79 @@
   "explain": "Carnot-Faktor $1 - T_u/T$ steigt mit $T$. Wärme nahe Umgebungstemperatur ist fast reine Anergie.",
   "ref": "V12",
   "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-ruehr_t2",
+  "type": "numeric",
+  "given": "$0{,}5\\,\\mathrm{kg}$ Luft ($c_v = 718\\,\\mathrm{J/(kg\\,K)}$) im Umgebungszustand ($293{,}15\\,\\mathrm{K}$) wird in einem starren, adiabaten Behälter mit $10\\,\\mathrm{Wh}$ gerührt.",
+  "prompt": "Endtemperatur?",
+  "value": 393.428552,
+  "unit": "K",
+  "tol": 0.01,
+  "explain": "$10\\,\\mathrm{Wh} = 36\\,\\mathrm{kJ}$, $T_2 = T_U + \\frac{L}{M c_v} = 293{,}15 + \\frac{36\\,000}{0{,}5 \\cdot 718}\\,\\mathrm{K} = 393{,}4\\,\\mathrm{K}$",
+  "ref": "GÜ 6 · A18",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-ruehr_lmax",
+  "type": "numeric",
+  "given": "Gleiche Luft: $0{,}5\\,\\mathrm{kg}$ bei $393{,}43\\,\\mathrm{K}$, $v_2 = v_U$ (starr), Umgebung $293{,}15\\,\\mathrm{K}$, $c_v = 718$.",
+  "prompt": "Maximal gewinnbare Arbeit (Exergie)? (in J, mit Vorzeichen)",
+  "value": -5036.557397,
+  "unit": "J",
+  "tol": 0.01,
+  "explain": "$L_{max} = -M\\left[c_v(T_2 - T_U) - T_U c_v \\ln\\frac{T_2}{T_U}\\right] = -5037\\,\\mathrm{J}$. Von 36 000 J kommen höchstens rund 14 % zurück.",
+  "hint": "$v_2 = v_U$: Volumen- und Druckterm fallen bei $s$ und $p_U(v_2 - v_U)$ weg.",
+  "ref": "GÜ 6 · A18",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-hebe_m",
+  "type": "numeric",
+  "given": "Pneumatische Hebevorrichtung: Behälter $10\\,\\mathrm{m^3}$ mit $7\\,\\mathrm{bar}$, $300\\,\\mathrm{K}$ und Zylinder $2\\,\\mathrm{m^3}$ mit Umgebungsluft ($1\\,\\mathrm{bar}$, $293\\,\\mathrm{K}$), $\\tilde M = 28{,}95\\,\\mathrm{kg/kmol}$.",
+  "prompt": "Gesamte Luftmasse? (in kg)",
+  "value": 83.625342,
+  "unit": "kg",
+  "tol": 0.01,
+  "explain": "$R = 8314/28{,}95 = 287{,}2$, $M = \\frac{7 \\cdot 10^5 \\cdot 10}{287{,}2 \\cdot 300} + \\frac{10^5 \\cdot 2}{287{,}2 \\cdot 293} = 81{,}25 + 2{,}38 = 83{,}63\\,\\mathrm{kg}$",
+  "ref": "VÜ 5",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-hebe_p2",
+  "type": "numeric",
+  "given": "Gleiche Hebevorrichtung: Last $30\\,580\\,\\mathrm{kg}$ auf einem Kolben mit $1{,}5\\,\\mathrm{m^2}$, $p_U = 1\\,\\mathrm{bar}$.",
+  "prompt": "Druck im Zylinder, damit die Last gehoben wird? (in bar)",
+  "value": 2.999932,
+  "unit": "bar",
+  "tol": 0.01,
+  "explain": "$p_2 = p_U + \\frac{Mg}{A} = 1\\,\\mathrm{bar} + \\frac{30\\,580 \\cdot 9{,}81}{1{,}5}\\,\\mathrm{Pa} = 3{,}00\\,\\mathrm{bar}$",
+  "ref": "VÜ 5",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-co2_lmax",
+  "type": "numeric",
+  "given": "$2\\,\\mathrm{kg}$ CO$_2$ ($\\kappa = 1{,}3$, $R = 189\\,\\mathrm{J/(kg\\,K)}$) bei $273\\,\\mathrm{K}$ in $10\\,\\mathrm{m^3}$. Umgebung $303\\,\\mathrm{K}$, $1\\,\\mathrm{bar}$.",
+  "prompt": "Exergie $L_{max}$? (in kJ, mit Vorzeichen)",
+  "value": -639.339254,
+  "unit": "kJ",
+  "tol": 0.01,
+  "explain": "$L_{max} = -M\\left[(u_1 - u_u) - T_u(s_1 - s_u) + p_u(v_1 - v_u)\\right]$ mit $v_1 = 5$, $v_u = 0{,}5726\\,\\mathrm{m^3/kg}$\n$= -639{,}2\\,\\mathrm{kJ}$",
+  "hint": "Spezifische Entropie über $c_v \\ln\\frac{T_1}{T_u} + R \\ln\\frac{v_1}{v_u}$.",
+  "ref": "Vorl.-begl. 24",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-wkm_kalt",
+  "type": "numeric",
+  "given": "Gleiche WKM ($700\\,\\mathrm{kW}$ aus $1500\\,\\mathrm{K}$, $|P| = 320\\,\\mathrm{kW}$), aber die Umgebung hat jetzt $-5\\,{}^\\circ\\mathrm{C}$.",
+  "prompt": "Exergieverlust? (in kW)",
+  "value": 254.863333,
+  "unit": "kW",
+  "tol": 0.01,
+  "explain": "$\\dot{E}x_V = T_u \\dot{S}_{\\mathrm{irr}} = 380 - 268{,}15 \\cdot \\frac{700}{1500} = 254{,}7\\,\\mathrm{kW}$. Mehr als bei $15\\,{}^\\circ\\mathrm{C}$, weil mit $T_u$ gewichtet wird.",
+  "ref": "GÜ 6 · A17",
+  "chapter": "k6"
  }
 ]
