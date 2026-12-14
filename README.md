@@ -1,47 +1,63 @@
-# Svelte + TS + Vite
+# Lernfeed
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+Lernen in kurzen Häppchen statt Scrollen auf Social Media. Ein vertikaler Feed wie bei Reels, aber jede Karte ist Klausurstoff: aufdecken, ankreuzen, eine Zahl ausrechnen oder an einer Simulation drehen. Nach einer Runde (15 Karten, etwa 5 Minuten) ist Schluss.
 
-## Recommended IDE Setup
+Erstes Fach: **Technische Thermodynamik I** (Prof. Stephan, TU Darmstadt, Klausur 19.03.2027), 158 Karten zu Kap. 1 bis 7.1.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+Online: https://eddiwidere.github.io/lernfeed/
 
-## Need an official Svelte framework?
+## Auf iPhone und Mac nutzen
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+- **iPhone:** Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Die App läuft dann im Vollbild und offline.
+- **Mac:** Seite in Safari öffnen → Ablage → „Zum Dock hinzufügen“.
+- **Statt Instagram:** Kurzbefehle → Automation → App → Instagram/TikTok → „Wird geöffnet“ → Aktion „URL öffnen“ mit der Adresse oben.
 
-## Technical considerations
+Der Lernstand liegt nur auf dem Gerät. Unter „Ich“ lässt er sich als Datei sichern und wiederherstellen.
 
-**Why use this over SvelteKit?**
+## Aufbau
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+| Teil | Wo | Was |
+| --- | --- | --- |
+| Inhalte | `content/src/ttd1.py` → `content/ttd-1/*.json` | Karten und Formeln. Zahlen werden in Python berechnet und gegen die Musterlösungen geprüft. |
+| Web-App | `src/` (Svelte 5, Vite, PWA) | Feed, Kurs, Labor, Ich, Formelsammlung |
+| Wiederholung | `src/lib/scheduler.ts` | FSRS (ts-fsrs), kein Intervall reicht über den Klausurtermin, in den letzten 10 Tagen jede Karte mindestens einmal |
+| Rundenaufbau | `src/lib/session.ts` | fällige Wiederholungen (max. 60 %), neue Karten (max. 5, bei großem Rückstand bis 10), Füller aus Schwächen |
+| Simulationen | `public/labor/ttd-labor.html` | TTD-Labor (9 Modi), Kopie aus dem Studienordner |
+| Abbildungen | `public/figs/` | aus `figs.py` der TTD-Zusammenfassung |
+| iOS/macOS | `ios/` | native SwiftUI-Version mit denselben Inhalten (siehe `ios/README.md`) |
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+## Entwickeln
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
-
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```bash
+npm install
+python3 content/src/build.py     # Karten-JSON neu erzeugen und prüfen
+node tools/check-content.mjs     # alle Formeln mit KaTeX prüfen
+npm run dev                      # http://localhost:5173
+npm run build                    # nach dist/
 ```
+
+Einzelne Karten ansehen: `http://localhost:5173/#karte=ttd1-k3-feder,ttd1-k5-gt_t2`
+
+TTD-Labor aktualisieren, wenn sich die Simulation im Studienordner ändert:
+
+```bash
+tools/sync-labor.sh "/Pfad/zu/Technische Thermodynamik I/Simulationen/ttd-labor.html"
+```
+
+### Kartenformat
+
+Jede Karte hat `id`, `type`, `chapter`, `prompt` und je nach Typ:
+
+| Typ | Felder |
+| --- | --- |
+| `explain` | `title`, optional `img` |
+| `flash` | `answer`, optional `explain` |
+| `mc`, `formula`, `diagram` | `options`, `correct` (Index), `explain` |
+| `sim` | wie `mc`, dazu `sim.mode` (Modus im TTD-Labor) |
+| `numeric` | `given`, `value`, `unit` (TeX), `tol` (relativ), `explain`, optional `hint` |
+
+Formeln stehen in `$...$` (inline) oder `$$...$$` (abgesetzt). Der Lernstand hängt an der `id`: eine Karte korrigieren, ohne die ID zu ändern, behält den Fortschritt.
+
+## Veröffentlichen
+
+Jeder Push auf `main` baut die Seite mit GitHub Actions und veröffentlicht sie auf GitHub Pages. Einmalig nötig: Settings → Pages → Source: **GitHub Actions**.

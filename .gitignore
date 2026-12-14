@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# iOS: erzeugt durch tools/sync-ios.sh bzw. xcodegen
+ios/Lernfeed/Resources/
+ios/Lernfeed/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+ios/Lernfeed.xcodeproj/
+ios/build/
+xcuserdata/

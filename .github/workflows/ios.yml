@@ -1,0 +1,37 @@
+name: iOS-Build prüfen
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "content/**", "public/**", "tools/sync-ios.sh", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: pip install pillow
+      - run: python3 content/src/build.py
+      - run: ./tools/sync-ios.sh
+      - run: brew install xcodegen
+      - run: cd ios && xcodegen
+      - name: Kompilieren (Simulator, ohne Signatur)
+        run: |
+          cd ios
+          set +e
+          xcodebuild -project Lernfeed.xcodeproj -scheme Lernfeed \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > build.log 2>&1
+          rc=$?
+          grep -E "error:|warning: .*Swift" build.log | sort -u | head -n 150
+          tail -n 40 build.log
+          exit $rc
