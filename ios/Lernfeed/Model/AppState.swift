@@ -210,14 +210,20 @@ final class AppState {
         return s
     }
 
+    /// Schwäche-Wert: Fehler zählen doppelt, dazu wie unsicher die Karte gerade ist.
+    func weakness(_ id: String) -> Double {
+        let lapses = Double(cards[id]?.lapses ?? 0)
+        return lapses * 2 + (1 - retrievability(id))
+    }
+
     func weakCards(limit: Int = 50) -> [Card] {
-        allCards
-            .filter { !isNew($0.id) && $0.type != .explain }
-            .map { ($0, Double(cards[$0.id]?.lapses ?? 0) * 2 + (1 - retrievability($0.id))) }
-            .filter { $0.1 > 0.35 }
-            .sorted { $0.1 > $1.1 }
-            .prefix(limit)
-            .map { $0.0 }
+        var scored: [(card: Card, score: Double)] = []
+        for c in allCards where !isNew(c.id) && c.type != .explain {
+            let w = weakness(c.id)
+            if w > 0.35 { scored.append((c, w)) }
+        }
+        scored.sort { $0.score > $1.score }
+        return scored.prefix(limit).map { $0.card }
     }
 
     // MARK: Runde zusammenstellen (wie src/lib/session.ts)
