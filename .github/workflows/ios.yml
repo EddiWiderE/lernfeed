@@ -35,3 +35,28 @@ jobs:
           grep -E "error:|warning: .*Swift" build.log | sort -u | head -n 150
           tail -n 40 build.log
           exit $rc
+      - name: Im Simulator starten und Screenshots machen
+        run: |
+          set -x
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k in sorted(d, reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone 16')))")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find ios/build/Build/Products -name "Lernfeed.app" -type d | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for v in "start:" "karte:-autostart" "kurs:-tab 1" "labor:-tab 2" "ich:-tab 3"; do
+            name=${v%%:*}; args=${v#*:}
+            xcrun simctl terminate "$UDID" de.eddiwider.lernfeed || true
+            xcrun simctl launch "$UDID" de.eddiwider.lernfeed $args
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/$name.png"
+            sips -Z 700 -s format jpeg -s formatOptions 60 "shots/$name.png" --out "shots/$name.jpg" >/dev/null
+          done
+          xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Lernfeed"' --style compact | grep -iE "error|fault" | tail -n 30 || true
+          for f in shots/*.jpg; do echo "SHOT $f $(base64 -i "$f" | tr -d '\n')"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: ios/../shots/*.png
+          if-no-files-found: ignore

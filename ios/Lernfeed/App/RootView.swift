@@ -21,6 +21,11 @@ struct RootView: View {
             SimSheet(mode: s.id)
         }
         .sheet(isPresented: $showFormulas) { FormulasView() }
+        .onAppear {
+            // Für Screenshots im CI: -tab 1 öffnet direkt den Kurs-Tab usw.
+            let a = ProcessInfo.processInfo.arguments
+            if let i = a.firstIndex(of: "-tab"), i + 1 < a.count, let t = Int(a[i + 1]) { tab = t }
+        }
     }
 }
 

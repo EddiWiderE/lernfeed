@@ -34,6 +34,10 @@ struct FeedView: View {
                 start
             }
         }
+        .onAppear {
+            // Für Screenshots im CI: -autostart beginnt direkt eine Runde.
+            if !running && ProcessInfo.processInfo.arguments.contains("-autostart") { begin(.normal) }
+        }
     }
 
     // MARK: Start
