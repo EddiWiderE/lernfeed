@@ -1,0 +1,354 @@
+[
+ {
+  "id": "ttd1-k5-irrev",
+  "type": "explain",
+  "title": "Irreversibilität",
+  "prompt": "- **Reversibel**: Der Anfangszustand lässt sich ohne bleibende Änderung in der Umgebung wiederherstellen (idealer Grenzfall).\n- **Irreversibel**: nur mit bleibender Änderung möglich, z. B. Temperaturausgleich, Mischung, ungehemmte Expansion, Reibung.\nReversible Prozesse sind der Maßstab für reale Prozesse. Dafür braucht es die Zustandsgröße **Entropie**.",
+  "img": "figs/f_irrev.png",
+  "ref": "V8 · Kap. 5.1",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-reversibel",
+  "type": "mc",
+  "prompt": "Welcher Vorgang ist (im Idealfall) **reversibel**?",
+  "options": [
+   "Temperaturausgleich zwischen zwei Körpern",
+   "Mischung zweier Gase",
+   "reibungsfreie adiabate Kompression",
+   "Drosselung in einem Ventil"
+  ],
+  "correct": 2,
+  "ref": "V8",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-gibbs",
+  "type": "formula",
+  "prompt": "Gibbssche Fundamentalgleichung: $\\mathrm{d}S = \\;?$",
+  "options": [
+   "$\\frac{\\mathrm{d}U + p\\,\\mathrm{d}V}{T}$",
+   "$\\frac{\\mathrm{d}U - p\\,\\mathrm{d}V}{T}$",
+   "$\\frac{\\mathrm{d}H + V\\,\\mathrm{d}p}{T}$",
+   "$\\frac{\\mathrm{d}Q}{T}$"
+  ],
+  "correct": 0,
+  "explain": "Gilt für jede Zustandsänderung, weil sie nur Zustandsgrößen verknüpft. Mit $H$: $\\mathrm{d}S = \\frac{\\mathrm{d}H - V\\,\\mathrm{d}p}{T}$.",
+  "ref": "V8 · Kap. 5.3",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-entropiebilanz",
+  "type": "flash",
+  "prompt": "Wie lautet die **Entropiebilanz** in Worten, und was ist anders als bei der Energie?",
+  "answer": "Änderung der Systementropie = mit Wärme (und Masse) transportierte Entropie + **erzeugte Entropie $S_{\\mathrm{irr}} \\geq 0$**. Anders als die Energie hat die Entropie einen Quellterm.",
+  "explain": "$\\mathrm{d}S = \\frac{\\mathrm{d}Q}{T} + \\mathrm{d}S_{\\mathrm{irr}}$ im geschlossenen System.",
+  "ref": "V9 · Kap. 5.4",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-sirr",
+  "type": "mc",
+  "prompt": "Eine Rechnung ergibt $S_{\\mathrm{irr}} < 0$. Was bedeutet das?",
+  "options": [
+   "reversibler Prozess",
+   "irreversibler Prozess",
+   "Der Prozess ist unmöglich",
+   "Wärme wurde abgeführt"
+  ],
+  "correct": 2,
+  "explain": "$S_{\\mathrm{irr}} > 0$: irreversibel, $= 0$: reversibel, $< 0$: unmöglich.",
+  "ref": "V9",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-stahl_frage",
+  "type": "mc",
+  "prompt": "Heißer Stahl wird in einem großen Wasserbad abgeschreckt. Die Entropie des Stahls **nimmt ab**. Verstößt das gegen den 2. HS?",
+  "options": [
+   "Ja",
+   "Nein, nur die Entropie des adiabaten Gesamtsystems muss zunehmen",
+   "Nein, weil Stahl inkompressibel ist",
+   "Ja, außer der Vorgang ist sehr langsam"
+  ],
+  "correct": 1,
+  "explain": "Der Stahl gibt mit der Wärme Entropie ab. Das Wasser nimmt mehr auf, als der Stahl verliert.",
+  "ref": "GÜ 4 · A10",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-stahl_ds",
+  "type": "numeric",
+  "given": "$50\\,\\mathrm{kg}$ Stahl ($c = 0{,}47\\,\\mathrm{kJ/(kg\\,K)}$) wird von $800\\,{}^\\circ\\mathrm{C}$ in einem sehr großen Wasserbad mit $20\\,{}^\\circ\\mathrm{C}$ abgeschreckt.",
+  "prompt": "Entropieänderung des Stahls? (in kJ/K)",
+  "value": -30.495224,
+  "unit": "kJ/K",
+  "tol": 0.01,
+  "explain": "$\\Delta S = M c \\ln\\frac{T_2}{T_1} = 50 \\cdot 0{,}47 \\cdot \\ln\\frac{293{,}15}{1073{,}15}\\,\\mathrm{kJ/K} = -30{,}5\\,\\mathrm{kJ/K}$",
+  "hint": "Inkompressibel: $s_2 - s_1 = c \\ln\\frac{T_2}{T_1}$, Temperaturen in Kelvin.",
+  "ref": "GÜ 4 · A10",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-stahl_sirr",
+  "type": "numeric",
+  "given": "Gleicher Vorgang: Stahl $\\Delta S = -30{,}5\\,\\mathrm{kJ/K}$, das Wasserbad bleibt bei $293{,}15\\,\\mathrm{K}$ und nimmt die Wärme $Q = 50 \\cdot 0{,}47 \\cdot 780\\,\\mathrm{kJ}$ auf.",
+  "prompt": "Erzeugte Entropie $S_{\\mathrm{irr}}$? (in kJ/K)",
+  "value": 32.032492,
+  "unit": "kJ/K",
+  "tol": 0.01,
+  "explain": "$\\Delta S_W = Q/T_W = 18\\,330/293{,}15 = 62{,}53\\,\\mathrm{kJ/K}$, also $S_{\\mathrm{irr}} = 62{,}53 - 30{,}50 = 32{,}03\\,\\mathrm{kJ/K}$.",
+  "ref": "GÜ 4 · A10",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-ausgleich",
+  "type": "formula",
+  "prompt": "Temperaturausgleich, Wärme $\\mathrm{d}Q$ fließt von A ($T_A$) nach B ($T_B < T_A$): $\\mathrm{d}S_{\\mathrm{irr}} = \\;?$",
+  "options": [
+   "$\\mathrm{d}Q\\left(\\frac{1}{T_B} - \\frac{1}{T_A}\\right)$",
+   "$\\mathrm{d}Q\\left(\\frac{1}{T_A} - \\frac{1}{T_B}\\right)$",
+   "$\\frac{\\mathrm{d}Q}{T_A - T_B}$",
+   "$0$"
+  ],
+  "correct": 0,
+  "explain": "Positiv für $T_A > T_B$: Jeder Wärmetransport über eine endliche Temperaturdifferenz erzeugt Entropie.",
+  "ref": "V9 · Kap. 5.5.1",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-richtung",
+  "type": "mc",
+  "prompt": "Was **beweist** der 2. Hauptsatz über die Richtung der Wärme?",
+  "options": [
+   "nichts, das ist Erfahrung",
+   "Wärme strömt von selbst nur vom höheren zum niedrigeren Temperaturniveau",
+   "Wärme strömt immer zum größeren Körper",
+   "Wärme strömt nur bei Druckunterschied"
+  ],
+  "correct": 1,
+  "explain": "Aus $\\mathrm{d}S_{\\mathrm{irr}} = \\mathrm{d}Q(1/T_B - 1/T_A) \\geq 0$ folgt: $\\mathrm{d}Q > 0$ nur für $T_A > T_B$.",
+  "ref": "V9",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-wkm_sirr",
+  "type": "formula",
+  "prompt": "Stationäre Wärmekraftmaschine zwischen Heißkörper (HK) und Kaltkörper (KK): $\\dot{S}_{\\mathrm{irr}} = \\;?$",
+  "options": [
+   "$\\frac{|\\dot{Q}_{KK}|}{T_{KK}} - \\frac{\\dot{Q}_{HK}}{T_{HK}}$",
+   "$\\frac{\\dot{Q}_{HK}}{T_{HK}} - \\frac{|\\dot{Q}_{KK}|}{T_{KK}}$",
+   "$\\frac{|P|}{T_{HK}}$",
+   "$\\frac{\\dot{Q}_{HK} - |P|}{T_{HK}}$"
+  ],
+  "correct": 0,
+  "explain": "Folgerung: Eine WKM muss immer Wärme abgeben, und $\\eta_{th} \\leq 1 - T_{KK}/T_{HK}$.",
+  "ref": "V9 · Kap. 5.5.2",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-carnot_p",
+  "type": "numeric",
+  "given": "Heißkörper mit $500\\,\\mathrm{K}$ gibt $80\\,\\mathrm{kW}$ an eine reversible Wärmekraftmaschine ab, Kaltkörper $300\\,\\mathrm{K}$.",
+  "prompt": "Leistung $P$ der Maschine? (in kW, mit Vorzeichen)",
+  "value": -32.0,
+  "unit": "kW",
+  "tol": 0.01,
+  "explain": "$\\eta_C = 1 - \\frac{300}{500} = 0{,}4$, also $P = -0{,}4 \\cdot 80\\,\\mathrm{kW} = -32\\,\\mathrm{kW}$ (abgegeben).",
+  "ref": "VÜ 4 · A1",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-carnot_dt",
+  "type": "numeric",
+  "given": "Wie oben, aber die Wärmeübertragung braucht je $20\\,\\mathrm{K}$: Der Carnot-Prozess läuft zwischen $480\\,\\mathrm{K}$ und $320\\,\\mathrm{K}$.",
+  "prompt": "Leistung $P$? (in kW, mit Vorzeichen)",
+  "value": -26.666667,
+  "unit": "kW",
+  "tol": 0.01,
+  "explain": "$P = -80\\left(1 - \\frac{320}{480}\\right)\\,\\mathrm{kW} = -26{,}67\\,\\mathrm{kW}$. Wärmeübertragung bei endlicher Temperaturdifferenz kostet Leistung.",
+  "ref": "VÜ 4 · A1",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-carnot_sirr",
+  "type": "numeric",
+  "given": "Wie oben: $\\dot{Q}_{HK} = 80\\,\\mathrm{kW}$ aus dem Heißkörper ($500\\,\\mathrm{K}$), $|P| = 26{,}67\\,\\mathrm{kW}$, Kaltkörper $300\\,\\mathrm{K}$.",
+  "prompt": "Gesamte Entropieproduktion $\\dot{S}_{\\mathrm{irr}}$? (in W/K)",
+  "value": 17.777777,
+  "unit": "W/K",
+  "tol": 0.01,
+  "explain": "$\\dot{S}_{\\mathrm{irr}} = \\frac{53{,}33\\,\\mathrm{kW}}{300\\,\\mathrm{K}} - \\frac{80\\,\\mathrm{kW}}{500\\,\\mathrm{K}} = 17{,}78\\,\\mathrm{W/K}$ (6,67 am heißen, 11,11 am kalten Übergang).",
+  "hint": "$|\\dot{Q}_{KK}| = \\dot{Q}_{HK} - |P|$",
+  "ref": "VÜ 4 · A1",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-ts",
+  "type": "explain",
+  "title": "Das T,s-Diagramm",
+  "prompt": "$$\\int_1^2 T\\,\\mathrm{d}s = q_{12} + l_{\\mathrm{diss},12}$$\nDie Fläche unter der Zustandsänderung ist **Wärme plus Dissipationsarbeit**.\n- adiabat, reibungsfrei: isentrop\n- adiabat mit Reibung: $s$ steigt, Fläche = Dissipationsarbeit\n- reibungsfrei mit Wärme: $s$ steigt bei Zufuhr, sinkt bei Abfuhr",
+  "img": "figs/f_ts.png",
+  "ref": "V10 · Kap. 5.6",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-adiabat_reibung",
+  "type": "mc",
+  "prompt": "Adiabate Strömung **mit Reibung**. Was passiert mit der spezifischen Entropie?",
+  "options": [
+   "bleibt gleich",
+   "steigt",
+   "sinkt",
+   "kann beides"
+  ],
+  "correct": 1,
+  "explain": "$T\\,\\mathrm{d}s = \\mathrm{d}q + \\mathrm{d}l_{\\mathrm{diss}}$ mit $\\mathrm{d}q = 0$ und $\\mathrm{d}l_{\\mathrm{diss}} > 0$.",
+  "ref": "V10",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-s_idealgas",
+  "type": "formula",
+  "prompt": "Entropie des idealen Gases: $s_2 - s_1 = \\;?$",
+  "options": [
+   "$c_p \\ln\\frac{T_2}{T_1} - R \\ln\\frac{p_2}{p_1}$",
+   "$c_p \\ln\\frac{T_2}{T_1} + R \\ln\\frac{p_2}{p_1}$",
+   "$c_v \\ln\\frac{T_2}{T_1} - R \\ln\\frac{v_2}{v_1}$",
+   "$R \\ln\\frac{T_2}{T_1} - c_p \\ln\\frac{p_2}{p_1}$"
+  ],
+  "correct": 0,
+  "explain": "Gleichwertig: $c_v \\ln\\frac{T_2}{T_1} + R \\ln\\frac{v_2}{v_1}$.",
+  "ref": "V10 · Kap. 5.7",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-drossel_ds",
+  "type": "numeric",
+  "given": "Luft ($R = 288\\,\\mathrm{J/(kg\\,K)}$, ideales Gas) wird adiabat von $10\\,\\mathrm{bar}$ auf $2\\,\\mathrm{bar}$ gedrosselt, kinetische Energie vernachlässigt.",
+  "prompt": "Spezifische Entropieänderung $\\Delta s$?",
+  "value": 463.518119,
+  "unit": "J/(kg\\,K)",
+  "tol": 0.01,
+  "explain": "Ideales Gas, isenthalp $\\Rightarrow T_1 = T_2$: $\\Delta s = -R \\ln\\frac{p_2}{p_1} = 288 \\ln 5 = 463{,}5\\,\\mathrm{J/(kg\\,K)}$. Positiv, also irreversibel.",
+  "ref": "GÜ 5 · A13",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-turbine",
+  "type": "explain",
+  "title": "Turbine und Verdichter",
+  "prompt": "Real liegt der Endzustand 2 bei **höherer Entropie** als der isentrope Endzustand 2* auf derselben Isobare.\n$$\\eta_{s,T} = \\frac{h_1 - h_2}{h_1 - h_{2^*}}, \\qquad \\eta_{s,V} = \\frac{h_{2^*} - h_1}{h_2 - h_1}$$\nTurbine: weniger Arbeit als ideal. Verdichter: mehr Arbeit als ideal.",
+  "img": "figs/f_hs.png",
+  "ref": "V11 · Kap. 5.9.2",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-eta_v",
+  "type": "formula",
+  "prompt": "Isentroper Wirkungsgrad eines **Verdichters**: $\\eta_{s,V} = \\;?$",
+  "options": [
+   "$\\frac{h_{2^*} - h_1}{h_2 - h_1}$",
+   "$\\frac{h_2 - h_1}{h_{2^*} - h_1}$",
+   "$\\frac{h_1 - h_2}{h_1 - h_{2^*}}$",
+   "$\\frac{T_2}{T_{2^*}}$"
+  ],
+  "correct": 0,
+  "explain": "Ideal / real, damit $\\eta \\leq 1$. Bei der Turbine umgekehrt: real / ideal.",
+  "ref": "V11",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-gasturbine_t2s",
+  "type": "numeric",
+  "given": "Gasturbine: Luft ($\\kappa = 1{,}4$) mit $800\\,{}^\\circ\\mathrm{C}$ und $4{,}5\\,\\mathrm{bar}$ wird adiabat auf $1\\,\\mathrm{bar}$ entspannt.",
+  "prompt": "Isentrope Endtemperatur $T_{2^*}$?",
+  "value": 698.277877,
+  "unit": "K",
+  "tol": 0.01,
+  "explain": "$T_{2^*} = 1073{,}15 \\cdot (1/4{,}5)^{0{,}2857}\\,\\mathrm{K} = 698{,}3\\,\\mathrm{K}$",
+  "ref": "GÜ 5 · A14",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-gasturbine_eta",
+  "type": "numeric",
+  "given": "Gleiche Gasturbine: Real ist $T_2 = 756{,}16\\,\\mathrm{K}$, isentrop $T_{2^*} = 698{,}28\\,\\mathrm{K}$, $T_1 = 1073{,}15\\,\\mathrm{K}$ (ideales Gas, $c_p$ konstant).",
+  "prompt": "Isentroper Turbinenwirkungsgrad $\\eta_{s,T}$?",
+  "value": 0.8456,
+  "unit": "",
+  "tol": 0.01,
+  "explain": "$\\eta_{s,T} = \\frac{T_1 - T_2}{T_1 - T_{2^*}} = \\frac{316{,}99}{374{,}87} = 0{,}846$",
+  "ref": "GÜ 5 · A14",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-verlust",
+  "type": "mc",
+  "prompt": "Mehrstufige **Turbine**: Wie verhält sich die Verlustarbeit zur Reibungsarbeit?",
+  "options": [
+   "Verlustarbeit = Reibungsarbeit",
+   "Verlustarbeit < Reibungsarbeit (Arbeitsrückgewinn)",
+   "Verlustarbeit > Reibungsarbeit (Erhitzungsverlust)",
+   "keine Aussage möglich"
+  ],
+  "correct": 1,
+  "explain": "Bei der Expansion wird ein Teil der dissipierten Energie in folgenden Stufen genutzt. Beim **Verdichter** ist es umgekehrt (Erhitzungsverlust).",
+  "ref": "V11",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-sim_turbine",
+  "type": "sim",
+  "sim": {
+   "mode": "turbine"
+  },
+  "prompt": "Senke den isentropen Wirkungsgrad der Turbine. Wo liegt der reale Endzustand 2 im h,s-Diagramm?",
+  "options": [
+   "links von 2* auf derselben Isobare",
+   "rechts von 2* auf derselben Isobare",
+   "genau auf 2*",
+   "auf einer höheren Isobare"
+  ],
+  "correct": 1,
+  "explain": "Höhere Entropie bei gleichem Enddruck. Die Strecke 2*–2 ist die Verlustarbeit.",
+  "ref": "V11",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-sim_ausgleich",
+  "type": "sim",
+  "sim": {
+   "mode": "ausgleich"
+  },
+  "prompt": "Bring die Anfangstemperaturen der beiden Körper näher zusammen. Was passiert mit der erzeugten Entropie?",
+  "options": [
+   "wird größer",
+   "wird kleiner",
+   "bleibt gleich",
+   "wird negativ"
+  ],
+  "correct": 1,
+  "explain": "Je kleiner die Temperaturdifferenz, desto näher ist der Ausgleich am reversiblen Grenzfall.",
+  "ref": "V9",
+  "chapter": "k5"
+ },
+ {
+  "id": "ttd1-k5-sim_wkm",
+  "type": "sim",
+  "sim": {
+   "mode": "wkm"
+  },
+  "prompt": "Versuche, den Wirkungsgrad über den Carnot-Wirkungsgrad zu heben. Was zeigt die Entropiebilanz dann?",
+  "options": [
+   "$\\dot{S}_{\\mathrm{irr}} > 0$, erlaubt",
+   "$\\dot{S}_{\\mathrm{irr}} = 0$",
+   "$\\dot{S}_{\\mathrm{irr}} < 0$, unmöglich",
+   "die Energiebilanz geht nicht auf"
+  ],
+  "correct": 2,
+  "explain": "Mehr als $\\eta_C = 1 - T_{KK}/T_{HK}$ ist nicht möglich.",
+  "ref": "V9",
+  "chapter": "k5"
+ }
+]

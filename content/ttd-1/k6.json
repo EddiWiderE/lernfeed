@@ -1,0 +1,202 @@
+[
+ {
+  "id": "ttd1-k6-exergie",
+  "type": "explain",
+  "title": "Exergie und Anergie",
+  "prompt": "**Exergie**: die Arbeit, die man maximal gewinnen kann, wenn man ein System reversibel mit der Umgebung ins Gleichgewicht bringt.\n**Anergie**: der nicht umwandelbare Rest. Energie = Exergie + Anergie.\nWärme bei $T$ (Umgebung $T_u$) hat die Exergie\n$$-L_{\\mathrm{ex}} = Q\\left(1 - \\frac{T_u}{T}\\right)$$",
+  "img": "figs/f_exergie.png",
+  "ref": "V11–V12 · Kap. 6.1–6.2",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-carnotfaktor",
+  "type": "formula",
+  "prompt": "Exergie einer Wärme $Q$ bei konstanter Temperatur $T$: $-L_{\\mathrm{ex}} = \\;?$",
+  "options": [
+   "$Q\\left(1 - \\frac{T_u}{T}\\right)$",
+   "$Q\\,\\frac{T_u}{T}$",
+   "$Q\\left(1 - \\frac{T}{T_u}\\right)$",
+   "$Q$"
+  ],
+  "correct": 0,
+  "explain": "$1 - T_u/T$ ist der Carnot-Faktor. Die Anergie ist $B = Q\\,T_u/T$.",
+  "ref": "V12",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-exanteil",
+  "type": "numeric",
+  "prompt": "Welcher Anteil einer Wärme bei $600\\,{}^\\circ\\mathrm{C}$ ist Exergie (Umgebung $20\\,{}^\\circ\\mathrm{C}$)? (in %)",
+  "value": 66.426158,
+  "unit": "\\%",
+  "tol": 0.01,
+  "explain": "$1 - \\frac{293{,}15}{873{,}15} = 0{,}664$, also rund 66 %. Bei $80\\,{}^\\circ\\mathrm{C}$ wären es nur 17 %.",
+  "ref": "V12 · Abb. 11",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-merksatz",
+  "type": "mc",
+  "prompt": "Welche Aussage ist **falsch**?",
+  "options": [
+   "Arbeit ist reine Exergie",
+   "Anergie lässt sich in Exergie umwandeln",
+   "Die innere Energie der Umgebung ist reine Anergie",
+   "Bei irreversiblen Prozessen wird Exergie zu Anergie"
+  ],
+  "correct": 1,
+  "explain": "Anergie lässt sich **nicht** in Exergie umwandeln. Bei reversiblen Prozessen geht keine Exergie verloren.",
+  "ref": "V12 · Kap. 6.5",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-umgebung",
+  "type": "mc",
+  "prompt": "Wovon hängen die Anteile von Exergie und Anergie ab?",
+  "options": [
+   "nur von der Energieform",
+   "vom Umgebungszustand",
+   "nur von der Masse",
+   "von nichts, sie sind Stoffkonstanten"
+  ],
+  "correct": 1,
+  "ref": "V12",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-ex_system",
+  "type": "explain",
+  "title": "Exergie eines geschlossenen Systems",
+  "prompt": "Reversibler Weg ins Gleichgewicht: **erst isentrop bis $T_u$, dann isotherm bis $p_u$**.\nDie Arbeit gegen den Umgebungsdruck ist nicht nutzbar und wird abgezogen.\nAuch ein System unter Umgebungsdruck oder -temperatur hat Exergie: Die Umgebung kann es zusammendrücken oder erwärmen und dabei Arbeit abgeben.",
+  "ref": "V12 · Kap. 6.3",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-ex_strom",
+  "type": "formula",
+  "prompt": "Exergie eines Stoffstroms: $-\\dot{L}_{\\mathrm{ex}} = \\dot{M}\\,[\\;?\\;]$",
+  "options": [
+   "$(h_1 - h_u) - T_u\\,(s_1 - s_u) + \\frac{w_1^2}{2} + g z_1$",
+   "$(h_1 - h_u) + T_u\\,(s_1 - s_u)$",
+   "$(u_1 - u_u) - T_u\\,(s_1 - s_u)$",
+   "$(h_1 - h_u)\\left(1 - \\frac{T_u}{T_1}\\right)$"
+  ],
+  "correct": 0,
+  "explain": "Bei Stoffströmen steht $h$, weil die Verschiebearbeit mitgerechnet wird.",
+  "ref": "V12 · Kap. 6.4",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-abgas_e",
+  "type": "numeric",
+  "given": "Motorabgas (Stoffwerte Luft: $R = 287$, $c_p = 1004{,}5\\,\\mathrm{J/(kg\\,K)}$) mit $2\\,\\mathrm{bar}$ und $573\\,\\mathrm{K}$, Umgebung $1\\,\\mathrm{bar}$ und $293\\,\\mathrm{K}$.",
+  "prompt": "Spezifische Exergie (ohne kinetische und potentielle Energie)? (in kJ/kg)",
+  "value": 142.144164,
+  "unit": "kJ/kg",
+  "tol": 0.01,
+  "explain": "$h_1 - h_u = 281{,}3\\,\\mathrm{kJ/kg}$, $s_1 - s_u = c_p \\ln\\frac{573}{293} - R \\ln 2 = 474{,}8\\,\\mathrm{J/(kg\\,K)}$\n$e = 281{,}3 - 293 \\cdot 0{,}4748 = 142{,}1\\,\\mathrm{kJ/kg}$",
+  "hint": "$e = (h_1 - h_u) - T_u\\,(s_1 - s_u)$ mit $s$ aus $T$ und $p$.",
+  "ref": "Vorl.-begl. 23",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-abgas_p",
+  "type": "numeric",
+  "given": "Gleiches Abgas: spezifische Exergie $142{,}1\\,\\mathrm{kJ/kg}$, Massenstrom $250\\,\\mathrm{kg/h}$.",
+  "prompt": "Exergiestrom? (in kW)",
+  "value": 9.871122,
+  "unit": "kW",
+  "tol": 0.01,
+  "explain": "$\\dot{L}_{\\mathrm{ex}} = \\frac{250}{3600}\\,\\mathrm{kg/s} \\cdot 142{,}1\\,\\mathrm{kJ/kg} = 9{,}87\\,\\mathrm{kW}$",
+  "ref": "Vorl.-begl. 23",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-exv",
+  "type": "formula",
+  "prompt": "Exergieverlust: $\\dot{E}x_V = \\;?$",
+  "options": [
+   "$T_u\\,\\dot{S}_{\\mathrm{irr}}$",
+   "$T\\,\\dot{S}_{\\mathrm{irr}}$",
+   "$\\dot{S}_{\\mathrm{irr}}/T_u$",
+   "$\\dot{Q}\\,T_u/T$"
+  ],
+  "correct": 0,
+  "explain": "Immer mit der **Umgebungstemperatur** gewichtet (Gouy-Stodola).",
+  "ref": "V13 · Kap. 6.6",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-wkm_exv",
+  "type": "numeric",
+  "given": "Heißkörper bei $1500\\,\\mathrm{K}$ liefert $700\\,\\mathrm{kW}$ an eine WKM mit $|P| = 320\\,\\mathrm{kW}$. Die Abwärme geht an die Umgebung mit $15\\,{}^\\circ\\mathrm{C}$.",
+  "prompt": "Exergieverlust? (in kW)",
+  "value": 245.53,
+  "unit": "kW",
+  "tol": 0.01,
+  "explain": "$\\dot{S}_{\\mathrm{irr}} = \\frac{380}{288{,}15} - \\frac{700}{1500} = 852{,}1\\,\\mathrm{W/K}$, $\\dot{E}x_V = T_u \\dot{S}_{\\mathrm{irr}} = 245{,}5\\,\\mathrm{kW}$",
+  "hint": "Erst $|\\dot{Q}_{ab}| = 700 - 320$, dann die Entropiebilanz der stationären Maschine.",
+  "ref": "GÜ 6 · A17",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-zeta",
+  "type": "formula",
+  "prompt": "Exergetischer Wirkungsgrad einer WKM mit Wärmezufuhr bei $T$: $\\zeta = \\;?$",
+  "options": [
+   "$\\frac{\\eta_{th}}{1 - T_u/T}$",
+   "$\\eta_{th}\\left(1 - \\frac{T_u}{T}\\right)$",
+   "$1 - \\eta_{th}$",
+   "$\\frac{T_u}{T}\\,\\eta_{th}$"
+  ],
+  "correct": 0,
+  "explain": "$\\zeta = |P| / \\dot{L}_{\\mathrm{ex,zu}}$: wie weit die Maschine vom thermodynamischen Ideal entfernt ist.",
+  "ref": "V13",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-zeta_zahl",
+  "type": "numeric",
+  "given": "$100\\,\\mathrm{kJ}$ Wärme bei $600\\,\\mathrm{K}$, Umgebung $300\\,\\mathrm{K}$. Eine reale Maschine gewinnt daraus $30\\,\\mathrm{kJ}$ Arbeit.",
+  "prompt": "Exergetischer Wirkungsgrad $\\zeta$?",
+  "value": 0.6,
+  "unit": "",
+  "tol": 0.01,
+  "explain": "Exergie der Wärme: $100\\,(1 - 300/600) = 50\\,\\mathrm{kJ}$. $\\zeta = 30/50 = 0{,}60$. Die restlichen 20 kJ Exergie gehen verloren.",
+  "ref": "V13 · Abb. 12",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-co2",
+  "type": "mc",
+  "prompt": "$2\\,\\mathrm{kg}$ CO$_2$ bei $0{,}1\\,\\mathrm{bar}$ und $273\\,\\mathrm{K}$, Umgebung $1\\,\\mathrm{bar}$ und $303\\,\\mathrm{K}$. Hat das Gas Exergie?",
+  "options": [
+   "Nein, es liegt unter dem Umgebungszustand",
+   "Ja, die Umgebung kann es zusammendrücken und erwärmen und dabei Arbeit abgeben",
+   "Nur wenn es wärmer als die Umgebung ist",
+   "Nur bei $p > p_u$"
+  ],
+  "correct": 1,
+  "explain": "Jede Abweichung vom Umgebungszustand ist Arbeitsfähigkeit. Hier rund $640\\,\\mathrm{kJ}$.",
+  "ref": "Vorl.-begl. 24",
+  "chapter": "k6"
+ },
+ {
+  "id": "ttd1-k6-sim_exergie",
+  "type": "sim",
+  "sim": {
+   "mode": "exergie"
+  },
+  "prompt": "Erhöhe die Temperatur, bei der die Wärme zur Verfügung steht. Was passiert mit ihrem Exergieanteil?",
+  "options": [
+   "steigt",
+   "sinkt",
+   "bleibt gleich",
+   "wird negativ"
+  ],
+  "correct": 0,
+  "explain": "Carnot-Faktor $1 - T_u/T$ steigt mit $T$. Wärme nahe Umgebungstemperatur ist fast reine Anergie.",
+  "ref": "V12",
+  "chapter": "k6"
+ }
+]

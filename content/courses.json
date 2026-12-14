@@ -1,0 +1,114 @@
+[
+ {
+  "id": "ttd-1",
+  "title": "Technische Thermodynamik I",
+  "short": "TTD I",
+  "exam": "2027-03-19T09:00:00+01:00",
+  "color": "#ff7a45",
+  "labFile": "labor/ttd-labor.html",
+  "chapters": [
+   {
+    "id": "k1",
+    "title": "Grundbegriffe und Temperatur",
+    "lectures": "V1–V2 · Kap. 1–2",
+    "order": 1
+   },
+   {
+    "id": "k3",
+    "title": "Erster Hauptsatz",
+    "lectures": "V3–V5 · Kap. 3",
+    "order": 2,
+    "sims": [
+     "arbeit",
+     "fuellen"
+    ]
+   },
+   {
+    "id": "k4",
+    "title": "Ideales Gas und Zustandsänderungen",
+    "lectures": "V6–V7 · Kap. 4",
+    "order": 3,
+    "sims": [
+     "zustand",
+     "kreisprozess"
+    ]
+   },
+   {
+    "id": "k5",
+    "title": "Zweiter Hauptsatz und Entropie",
+    "lectures": "V8–V11 · Kap. 5",
+    "order": 4,
+    "sims": [
+     "ausgleich",
+     "wkm",
+     "turbine"
+    ]
+   },
+   {
+    "id": "k6",
+    "title": "Exergie und Anergie",
+    "lectures": "V11–V13 · Kap. 6",
+    "order": 5,
+    "sims": [
+     "exergie"
+    ]
+   },
+   {
+    "id": "k7",
+    "title": "Phasenwechsel und Nassdampf",
+    "lectures": "V13 · Kap. 7.1",
+    "order": 6,
+    "sims": [
+     "nassdampf"
+    ]
+   }
+  ],
+  "labs": [
+   {
+    "id": "zustand",
+    "name": "Zustandsänderungen",
+    "ref": "V7 · Kap. 4.3"
+   },
+   {
+    "id": "arbeit",
+    "name": "Arbeit im p,V-Diagramm",
+    "ref": "V3 · V5"
+   },
+   {
+    "id": "fuellen",
+    "name": "Drossel & Behälter",
+    "ref": "V5 · Kap. 3.7"
+   },
+   {
+    "id": "ausgleich",
+    "name": "Temperaturausgleich",
+    "ref": "V9 · Kap. 5.5.1"
+   },
+   {
+    "id": "wkm",
+    "name": "Wärmekraftmaschine",
+    "ref": "V9 · V13"
+   },
+   {
+    "id": "turbine",
+    "name": "Turbine & Verdichter",
+    "ref": "V11 · Kap. 5.9.2"
+   },
+   {
+    "id": "exergie",
+    "name": "Exergie",
+    "ref": "V12 · Kap. 6.2–6.4"
+   },
+   {
+    "id": "nassdampf",
+    "name": "Nassdampf",
+    "ref": "V13 · Kap. 7.1"
+   },
+   {
+    "id": "kreisprozess",
+    "name": "Kreisprozesse",
+    "ref": "Kap. 4.3 · Übungen"
+   }
+  ]
+ }
+]

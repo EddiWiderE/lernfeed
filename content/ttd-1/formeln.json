@@ -1,0 +1,142 @@
+[
+ {
+  "chapter": "k1",
+  "title": "Kelvin und Celsius",
+  "tex": "T/\\mathrm{K} = t/{}^\\circ\\mathrm{C} + 273{,}15"
+ },
+ {
+  "chapter": "k3",
+  "title": "1. HS, allgemein",
+  "tex": "\\frac{\\mathrm{d}E}{\\mathrm{d}\\tau} = \\dot{Q} + P + \\sum_k \\dot{M}_k\\left(h_k + \\frac{w_k^2}{2} + g z_k\\right)"
+ },
+ {
+  "chapter": "k3",
+  "title": "Volumenänderungsarbeit",
+  "tex": "L_{V,12} = -\\int_1^2 p\\,\\mathrm{d}V"
+ },
+ {
+  "chapter": "k3",
+  "title": "Nutzarbeit",
+  "tex": "L_{n,12} = L_{V,12} + p_u\\,(V_2 - V_1)"
+ },
+ {
+  "chapter": "k3",
+  "title": "Technische Arbeit",
+  "tex": "L_{t,12} = \\int_1^2 V\\,\\mathrm{d}p + L_{\\mathrm{diss},12} + L_{m,12}"
+ },
+ {
+  "chapter": "k3",
+  "title": "Geschlossen, ruhend",
+  "tex": "Q_{12} + L_{12} = U_2 - U_1"
+ },
+ {
+  "chapter": "k3",
+  "title": "Offen, stationär (spezifisch)",
+  "tex": "q_{12} + l_{t,12} = h_2 - h_1 + \\frac{w_2^2 - w_1^2}{2} + g\\,(z_2 - z_1)"
+ },
+ {
+  "chapter": "k3",
+  "title": "Enthalpie",
+  "tex": "h = u + pv"
+ },
+ {
+  "chapter": "k3",
+  "title": "Adiabate Drossel",
+  "tex": "h_1 = h_2"
+ },
+ {
+  "chapter": "k4",
+  "title": "Ideales Gas",
+  "tex": "pv = RT,\\quad R = \\frac{R_m}{\\tilde M},\\quad R_m = 8314\\,\\frac{\\mathrm{J}}{\\mathrm{kmol\\,K}}"
+ },
+ {
+  "chapter": "k4",
+  "title": "Wärmekapazitäten",
+  "tex": "c_v = \\frac{R}{\\kappa - 1},\\quad c_p = \\frac{\\kappa R}{\\kappa - 1},\\quad c_p - c_v = R"
+ },
+ {
+  "chapter": "k4",
+  "title": "Isentropenexponent",
+  "tex": "\\kappa = \\frac{c_p}{c_v} = \\frac{f + 2}{f}"
+ },
+ {
+  "chapter": "k4",
+  "title": "Mittlere Wärmekapazität",
+  "tex": "[c_p]_{t_1}^{t_2} = \\frac{[c_p]_0^{t_2}\\,t_2 - [c_p]_0^{t_1}\\,t_1}{t_2 - t_1}"
+ },
+ {
+  "chapter": "k4",
+  "title": "Polytrope",
+  "tex": "pv^n = \\mathrm{konst.},\\quad \\frac{T_2}{T_1} = \\left(\\frac{p_2}{p_1}\\right)^{\\frac{n-1}{n}} = \\left(\\frac{v_1}{v_2}\\right)^{n-1}"
+ },
+ {
+  "chapter": "k4",
+  "title": "Isotherme, Arbeit",
+  "tex": "L_{V,12} = M R T \\ln\\frac{p_2}{p_1} = -Q_{12}"
+ },
+ {
+  "chapter": "k5",
+  "title": "Gibbs",
+  "tex": "T\\,\\mathrm{d}s = \\mathrm{d}u + p\\,\\mathrm{d}v = \\mathrm{d}h - v\\,\\mathrm{d}p"
+ },
+ {
+  "chapter": "k5",
+  "title": "Entropiebilanz, geschlossen",
+  "tex": "\\mathrm{d}S = \\frac{\\mathrm{d}Q}{T} + \\mathrm{d}S_{\\mathrm{irr}},\\quad \\mathrm{d}S_{\\mathrm{irr}} \\geq 0"
+ },
+ {
+  "chapter": "k5",
+  "title": "Entropie ideales Gas",
+  "tex": "s_2 - s_1 = c_p \\ln\\frac{T_2}{T_1} - R \\ln\\frac{p_2}{p_1} = c_v \\ln\\frac{T_2}{T_1} + R \\ln\\frac{v_2}{v_1}"
+ },
+ {
+  "chapter": "k5",
+  "title": "Entropie inkompressibel",
+  "tex": "s_2 - s_1 = c \\ln\\frac{T_2}{T_1}"
+ },
+ {
+  "chapter": "k5",
+  "title": "Temperaturausgleich",
+  "tex": "\\mathrm{d}S_{\\mathrm{irr}} = \\mathrm{d}Q\\left(\\frac{1}{T_B} - \\frac{1}{T_A}\\right)"
+ },
+ {
+  "chapter": "k5",
+  "title": "Wärmekraftmaschine",
+  "tex": "\\dot{S}_{\\mathrm{irr}} = \\frac{|\\dot{Q}_{KK}|}{T_{KK}} - \\frac{\\dot{Q}_{HK}}{T_{HK}} \\geq 0,\\quad \\eta_C = 1 - \\frac{T_{KK}}{T_{HK}}"
+ },
+ {
+  "chapter": "k5",
+  "title": "T,s-Fläche",
+  "tex": "\\int_1^2 T\\,\\mathrm{d}s = q_{12} + l_{\\mathrm{diss},12}"
+ },
+ {
+  "chapter": "k5",
+  "title": "Isentrope Wirkungsgrade",
+  "tex": "\\eta_{s,T} = \\frac{h_1 - h_2}{h_1 - h_{2^*}},\\quad \\eta_{s,V} = \\frac{h_{2^*} - h_1}{h_2 - h_1}"
+ },
+ {
+  "chapter": "k6",
+  "title": "Exergie einer Wärme",
+  "tex": "-L_{\\mathrm{ex}} = Q\\left(1 - \\frac{T_u}{T}\\right),\\quad B = Q\\,\\frac{T_u}{T}"
+ },
+ {
+  "chapter": "k6",
+  "title": "Exergie eines Stoffstroms",
+  "tex": "-\\dot{L}_{\\mathrm{ex}} = \\dot{M}\\left[(h_1 - h_u) - T_u(s_1 - s_u) + \\frac{w_1^2}{2} + g z_1\\right]"
+ },
+ {
+  "chapter": "k6",
+  "title": "Exergieverlust",
+  "tex": "\\dot{E}x_V = T_u\\,\\dot{S}_{\\mathrm{irr}}"
+ },
+ {
+  "chapter": "k6",
+  "title": "Exergetischer Wirkungsgrad",
+  "tex": "\\zeta = \\frac{|P|}{\\dot{L}_{\\mathrm{ex,zu}}} = \\frac{\\eta_{th}}{1 - T_u/T}"
+ },
+ {
+  "chapter": "k7",
+  "title": "Dampfgehalt",
+  "tex": "x = \\frac{M''}{M' + M''}"
+ }
+]

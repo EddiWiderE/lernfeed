@@ -1,0 +1,352 @@
+[
+ {
+  "id": "ttd1-k3-bilanz",
+  "type": "explain",
+  "title": "Bilanzgleichung und 1. Hauptsatz",
+  "prompt": "Für jede Bilanzgröße gilt: **Änderung im System = Transport über die Grenze + Quelle im System.**\nDie Energie hat **keinen Quellterm**. Sie ändert sich nur über drei Kanäle: Wärme, Arbeit und an Masse gebundene Energie.\n$$\\frac{\\mathrm{d}E}{\\mathrm{d}\\tau} = \\dot{Q} + P + \\sum_k \\dot{M}_k\\left(h_k + \\frac{w_k^2}{2} + g z_k\\right)$$",
+  "ref": "V3–V4 · Kap. 3.1–3.4",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-vorzeichen",
+  "type": "flash",
+  "prompt": "Welche **Vorzeichenregel** gilt in der Vorlesung?",
+  "answer": "Alles, was dem System **zugeführt** wird (Wärme, Arbeit, Masse), ist **positiv**, alles Abgeführte negativ.",
+  "ref": "V3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-schema",
+  "type": "flash",
+  "prompt": "Wie lautet das **Lösungsschema** für Aufgaben mit dem 1. Hauptsatz (5 Schritte)?",
+  "answer": "1. Systemgrenze ziehen\n2. 1. HS allgemein aufschreiben\n3. Vereinfachen (adiabat, geschlossen, ruhend, stationär)\n4. Linke Seite detaillieren\n5. Stoffgesetze einsetzen",
+  "ref": "V3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-quellterm",
+  "type": "mc",
+  "prompt": "Welche Bilanzgröße hat einen **Quellterm**?",
+  "options": [
+   "Masse",
+   "Energie",
+   "Entropie",
+   "keine"
+  ],
+  "correct": 2,
+  "explain": "Masse und Energie bleiben erhalten (kein Quellterm). Die Entropie wird durch Irreversibilitäten erzeugt: $S_{\\mathrm{irr}} \\geq 0$.",
+  "ref": "V3 · V9",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-arbeit",
+  "type": "explain",
+  "title": "Volumenänderungsarbeit und Nutzarbeit",
+  "prompt": "$$L_{V,12} = -\\int_1^2 p\\,\\mathrm{d}V$$\nBei **Verdichtung** ist $L_V$ positiv (zugeführt). Fläche **zur V-Achse** im p,V-Diagramm.\nDie **Nutzarbeit** an der Kolbenstange ist um den Anteil der Umgebung kleiner:\n$$L_{n,12} = L_{V,12} + p_u\\,(V_2 - V_1)$$",
+  "img": "figs/f_arbeit.png",
+  "ref": "V3 · Kap. 3.3.4",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-lv",
+  "type": "formula",
+  "prompt": "Volumenänderungsarbeit: $L_{V,12} = \\;?$",
+  "options": [
+   "$+\\int_1^2 p\\,\\mathrm{d}V$",
+   "$-\\int_1^2 p\\,\\mathrm{d}V$",
+   "$\\int_1^2 V\\,\\mathrm{d}p$",
+   "$-\\int_1^2 V\\,\\mathrm{d}p$"
+  ],
+  "correct": 1,
+  "explain": "Minus, weil bei Verdichtung ($\\mathrm{d}V < 0$) Arbeit zugeführt wird und zugeführt positiv zählt.",
+  "ref": "V3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-flaechen",
+  "type": "mc",
+  "prompt": "Im p,V-Diagramm: Welche Arbeit ist die Fläche **zur p-Achse**?",
+  "options": [
+   "Volumenänderungsarbeit",
+   "technische Arbeit (ohne Dissipation, ohne $\\Delta e_{kin}$, $\\Delta e_{pot}$)",
+   "Nutzarbeit",
+   "Dissipationsarbeit"
+  ],
+  "correct": 1,
+  "explain": "Zur V-Achse: $L_V = -\\int p\\,\\mathrm{d}V$. Zur p-Achse: $L_t = \\int V\\,\\mathrm{d}p$ (durchströmte Maschine).",
+  "ref": "V5 · Kap. 3.6",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-nutzarbeit",
+  "type": "formula",
+  "prompt": "Nutzarbeit: $L_{n,12} = L_{V,12} + \\;?$",
+  "options": [
+   "$p_u\\,(V_2 - V_1)$",
+   "$p_u\\,(V_1 - V_2)$",
+   "$V\\,(p_2 - p_1)$",
+   "$p\\,(V_2 - V_1)$"
+  ],
+  "correct": 0,
+  "explain": "Bei Verdichtung ($V_2 < V_1$) hilft die Umgebung mit, die Nutzarbeit ist kleiner als $L_V$.",
+  "ref": "V3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-quasistatisch",
+  "type": "mc",
+  "prompt": "Welche Zustandsänderungen lassen sich als Linie im p,V-Diagramm darstellen?",
+  "options": [
+   "nur adiabate",
+   "nur quasistatische (alle Zwischenzustände sind Gleichgewichtszustände)",
+   "nur reversible Kreisprozesse",
+   "alle"
+  ],
+  "correct": 1,
+  "explain": "Davon geht die Vorlesung immer aus.",
+  "ref": "V3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-enthalpie",
+  "type": "flash",
+  "prompt": "Warum taucht bei offenen Systemen die **Enthalpie** $h = u + pv$ auf?",
+  "answer": "Ein Massenelement bringt seine innere Energie $u$ mit **und** die Verschiebearbeit $pv$, die nötig ist, um es über die Systemgrenze zu schieben. Zusammen ergibt das $h$.",
+  "ref": "V4 · Kap. 3.3.8",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-diss",
+  "type": "mc",
+  "prompt": "Welches Vorzeichen hat die **Dissipationsarbeit** $L_{\\mathrm{diss}}$?",
+  "options": [
+   "immer $\\geq 0$ (zugeführt)",
+   "immer $\\leq 0$",
+   "je nach Richtung beides",
+   "immer 0 bei Gasen"
+  ],
+  "correct": 0,
+  "explain": "Reibung führt dem System Energie zu, die nicht zurückgewonnen werden kann. Deshalb ist $L_{\\mathrm{diss}} \\geq 0$.",
+  "ref": "V4",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-offen_stationaer",
+  "type": "formula",
+  "prompt": "1. HS, offen und stationär, ein Zu- und ein Abstrom (spezifisch):\n$q_{12} + l_{t,12} = \\;?$",
+  "options": [
+   "$u_2 - u_1$",
+   "$h_2 - h_1 + \\frac{w_2^2 - w_1^2}{2} + g(z_2 - z_1)$",
+   "$h_2 - h_1 - \\int v\\,\\mathrm{d}p$",
+   "$T(s_2 - s_1)$"
+  ],
+  "correct": 1,
+  "explain": "Im geschlossenen, ruhenden System stünde links $q + l_V$ und rechts $u_2 - u_1$.",
+  "ref": "V4 · Kap. 3.5",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-lt",
+  "type": "formula",
+  "prompt": "Allgemeine technische Arbeit: $L_{t,12} = \\;?$",
+  "options": [
+   "$\\int_1^2 V\\,\\mathrm{d}p + L_{\\mathrm{diss},12} + L_{m,12}$",
+   "$-\\int_1^2 p\\,\\mathrm{d}V + L_{\\mathrm{diss},12}$",
+   "$\\int_1^2 V\\,\\mathrm{d}p - L_{\\mathrm{diss},12}$",
+   "$H_2 - H_1$"
+  ],
+  "correct": 0,
+  "explain": "$\\int V\\,\\mathrm{d}p$: Verdichten/Entspannen, $L_m$: Änderung von kinetischer und potentieller Energie, $L_{\\mathrm{diss}}$: Reibung.",
+  "ref": "V5 · Kap. 3.6",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-anwendungen",
+  "type": "explain",
+  "title": "Anwendungen des 1. Hauptsatzes",
+  "prompt": "- **Adiabate Drossel**: keine Wärme, keine Arbeit, $\\Delta e_{kin}$ vernachlässigbar → $h_1 = h_2$ (isenthalp). Ideales Gas: $T$ bleibt gleich.\n- **Füllen eines evakuierten Behälters**: $u_2 = h_{zu}$, beim idealen Gas $T_2 = \\kappa\\,T_{zu}$. Das Gas wird wärmer als das zuströmende.\n- **Dampfkraftwerk**: Kreisprozess, $\\eta_{th} = |P|/\\dot{Q}_{zu}$.",
+  "img": "figs/f_anwend.png",
+  "ref": "V5 · Kap. 3.7",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-drossel",
+  "type": "mc",
+  "prompt": "Was gilt für eine **adiabate Drossel** (Ventil) ohne Änderung der kinetischen Energie?",
+  "options": [
+   "$T_1 = T_2$ für jeden Stoff",
+   "$h_1 = h_2$",
+   "$s_1 = s_2$",
+   "$p_1 = p_2$"
+  ],
+  "correct": 1,
+  "explain": "Isenthalp. Nur beim idealen Gas folgt daraus auch $T_1 = T_2$. Die Entropie steigt (irreversibel).",
+  "ref": "V5",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-behaelter",
+  "type": "mc",
+  "prompt": "Luft strömt aus der Umgebung ($T_u$) in einen **evakuierten**, adiabaten Behälter. Endtemperatur?",
+  "options": [
+   "$T_2 = T_u$",
+   "$T_2 = \\kappa\\,T_u$",
+   "$T_2 = T_u/\\kappa$",
+   "hängt vom Behältervolumen ab"
+  ],
+  "correct": 1,
+  "explain": "Aus $U_2 = M h_{zu}$ folgt $c_v T_2 = c_p T_u$. Die Einschubarbeit $pv$ erwärmt den Inhalt.",
+  "ref": "Vorl.-begl. 13",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-behaelter_t",
+  "type": "numeric",
+  "given": "Evakuierter, adiabater Behälter, $V = 1\\,\\mathrm{m^3}$. Luft aus der Umgebung ($1\\,\\mathrm{bar}$, $300\\,\\mathrm{K}$, $\\kappa = 1{,}4$) strömt bis zum Druckausgleich ein.",
+  "prompt": "Welche Temperatur hat die Luft im Behälter am Ende?",
+  "value": 420.0,
+  "unit": "K",
+  "tol": 0.01,
+  "explain": "$T_2 = \\kappa\\,T_u = 1{,}4 \\cdot 300\\,\\mathrm{K} = 420\\,\\mathrm{K}$. Unabhängig von Volumen und Druck.",
+  "ref": "Vorl.-begl. 13",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-fallschirm",
+  "type": "numeric",
+  "given": "Fallschirmspringer $M = 80\\,\\mathrm{kg}$ springt aus $4000\\,\\mathrm{m}$ mit $200\\,\\mathrm{km/h}$ ab und landet mit $6\\,\\mathrm{m/s}$. Innere Energie konstant.",
+  "prompt": "Welche Arbeit $L_{12}$ verrichtet die Umgebung (Luftreibung) am Springer? (in MJ)",
+  "value": -3.261217,
+  "unit": "MJ",
+  "tol": 0.01,
+  "explain": "$L_{12} = M\\left(\\frac{w_2^2 - w_1^2}{2} + g\\,\\Delta z\\right) = 80\\left(\\frac{6^2 - 55{,}56^2}{2} - 9{,}81 \\cdot 4000\\right)\\,\\mathrm{J} = -3{,}261\\,\\mathrm{MJ}$\nDer Zeitpunkt der Schirmöffnung spielt keine Rolle.",
+  "hint": "Systemgrenze um den Springer, $U$ konstant: $L_{12} = \\Delta E_{kin} + \\Delta E_{pot}$. km/h in m/s umrechnen.",
+  "ref": "VÜ 1 · A1",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-segelflug",
+  "type": "numeric",
+  "given": "Segelflugzeug $M = 300\\,\\mathrm{kg}$ wird aus dem Stand auf $1100\\,\\mathrm{m}$ geschleppt und hat dort $40\\,\\mathrm{m/s}$.",
+  "prompt": "Wie viel Arbeit wird beim Schlepp zugeführt (adiabat, $U$ konstant)? (in MJ)",
+  "value": 3.4773,
+  "unit": "MJ",
+  "tol": 0.01,
+  "explain": "$L_{12} = M\\left(\\frac{w_2^2}{2} + g z_2\\right) = 300\\,(800 + 10\\,791)\\,\\mathrm{J} = 3{,}477\\,\\mathrm{MJ}$",
+  "ref": "GÜ 1 · A2",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-kolben_lv",
+  "type": "numeric",
+  "given": "Zylinder $d = 10\\,\\mathrm{cm}$, der Kolben hebt sich langsam um $3\\,\\mathrm{cm}$ gegen den Umgebungsdruck $p_u = 1{,}01\\,\\mathrm{bar}$ (Kolben masselos, reibungsfrei).",
+  "prompt": "Volumenänderungsarbeit $L_{V,12}$ des Gases? (in J)",
+  "value": -23.797564,
+  "unit": "J",
+  "tol": 0.01,
+  "explain": "$L_V = -p\\,\\Delta V = -1{,}01 \\cdot 10^5\\,\\mathrm{Pa} \\cdot \\frac{\\pi}{4}(0{,}1\\,\\mathrm{m})^2 \\cdot 0{,}03\\,\\mathrm{m} = -23{,}8\\,\\mathrm{J}$ (abgegeben).",
+  "ref": "GÜ 1 · A1",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-kolben_du",
+  "type": "numeric",
+  "given": "Gleicher Zylinder: Es werden $3\\,\\mathrm{kJ}$ Wärme zugeführt, $0{,}5\\,\\mathrm{kJ}$ gehen als Verlust verloren, $L_V = -23{,}8\\,\\mathrm{J}$.",
+  "prompt": "Änderung der inneren Energie $\\Delta U$? (in J)",
+  "value": 2476.202436,
+  "unit": "J",
+  "tol": 0.01,
+  "explain": "$\\Delta U = Q_{zu} + Q_V + L_V = 3000 - 500 - 23{,}8 = 2476{,}2\\,\\mathrm{J}$",
+  "ref": "GÜ 1 · A1",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-feder",
+  "type": "numeric",
+  "given": "Kolben $d = 10\\,\\mathrm{cm}$ gegen Feder $c = 200\\,\\mathrm{N/cm}$ und $p_u = 1\\,\\mathrm{bar}$, Weg $5\\,\\mathrm{cm}$ (Feder anfangs entspannt). $5\\,\\mathrm{s}$ mit $500\\,\\mathrm{W}$ beheizt, $20\\,\\%$ Wärmeverlust.",
+  "prompt": "$\\Delta U$ des Gases? (in J)",
+  "value": 1935.730092,
+  "unit": "J",
+  "tol": 0.01,
+  "explain": "$L_V = -(p_u A\\,\\Delta x + \\tfrac{c}{2}\\Delta x^2) = -64{,}27\\,\\mathrm{J}$, $Q = 0{,}8 \\cdot 500 \\cdot 5 = 2000\\,\\mathrm{J}$, also $\\Delta U = 1935{,}73\\,\\mathrm{J}$.\nFeder = Dreiecksfläche, Umgebungsdruck = Rechteck im p,V-Diagramm.",
+  "hint": "Arbeit gegen die Feder: $\\tfrac{c}{2}\\Delta x^2$, gegen die Umgebung: $p_u A\\,\\Delta x$. Einheiten: $c = 20\\,000\\,\\mathrm{N/m}$.",
+  "ref": "VÜ 1 · A3",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-pumpwerk",
+  "type": "numeric",
+  "given": "Pumpwerk: $\\dot{M} = 2000\\,\\mathrm{kg/s}$ Wasser, Förderhöhe $50\\,\\mathrm{m}$, $P = 1{,}0835\\,\\mathrm{MW}$, Austritt $2\\,\\mathrm{m/s}$ (Eintritt in Ruhe), stationär, $\\Delta h = 0$.",
+  "prompt": "Wärmestrom $\\dot{Q}$? (in kW)",
+  "value": -98.5,
+  "unit": "kW",
+  "tol": 0.01,
+  "explain": "$\\dot{Q} = \\dot{M}\\left(g\\,\\Delta z + \\frac{w_2^2}{2}\\right) - P = 2000\\,(490{,}5 + 2) - 1{,}0835 \\cdot 10^6 = -98{,}5\\,\\mathrm{kW}$ (abgeführt, 9,1 % der Pumpenleistung).",
+  "ref": "VÜ 1 · A2",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-wasserkraft",
+  "type": "numeric",
+  "given": "Wasserkraftwerk, ein Satz: $\\dot{M} = 11{,}5\\,\\mathrm{t/s}$, Fallhöhe $465\\,\\mathrm{m}$, Austritt $12\\,\\mathrm{m/s}$, $\\Delta(pv) = -72\\,\\mathrm{J/kg}$, adiabat, ohne Reibung ($\\Delta u = 0$).",
+  "prompt": "Leistung $P$ eines Satzes? (in MW)",
+  "value": -52.458975,
+  "unit": "MW",
+  "tol": 0.01,
+  "explain": "$P = \\dot{M}\\left(\\Delta(pv) + g\\,\\Delta z + \\frac{w_2^2}{2}\\right) = 11\\,500\\,(-72 - 4561{,}7 + 72)\\,\\mathrm{W} = -52{,}46\\,\\mathrm{MW}$",
+  "hint": "$\\Delta h = \\Delta u + \\Delta(pv)$, und $\\Delta z = -465\\,\\mathrm{m}$.",
+  "ref": "GÜ 2 · A4",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-eta_dkw",
+  "type": "mc",
+  "prompt": "Thermischer Wirkungsgrad eines Dampfkraftwerks?",
+  "options": [
+   "$\\eta_{th} = |P| / \\dot{Q}_{zu}$",
+   "$\\eta_{th} = \\dot{Q}_{zu} / |P|$",
+   "$\\eta_{th} = |\\dot{Q}_{ab}| / \\dot{Q}_{zu}$",
+   "$\\eta_{th} = 1 - \\dot{Q}_{zu}/|P|$"
+  ],
+  "correct": 0,
+  "explain": "Nutzen / Aufwand. Für den ganzen Kreis gilt $\\dot{Q}_{zu} + \\dot{Q}_{ab} + P = 0$.",
+  "ref": "V5 · Kap. 3.7",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-sim_arbeit",
+  "type": "sim",
+  "sim": {
+   "mode": "arbeit"
+  },
+  "prompt": "Verdichte mit gleichem Druckverhältnis einmal mit $n = 1$ und einmal mit $n = 1{,}4$ (Luft). Bei welchem Prozess ist die **technische Arbeit** größer?",
+  "options": [
+   "$n = 1$ (isotherm)",
+   "$n = 1{,}4$ (isentrop)",
+   "beide gleich",
+   "hängt nur von $p_u$ ab"
+  ],
+  "correct": 1,
+  "explain": "Die Isentrope ist steiler, die Fläche zur p-Achse größer. Bei $p_2/p_1 = 8$: isotherm $2{,}08\\,RT_1$, isentrop $2{,}84\\,RT_1$.",
+  "ref": "V5",
+  "chapter": "k3"
+ },
+ {
+  "id": "ttd1-k3-sim_fuellen",
+  "type": "sim",
+  "sim": {
+   "mode": "fuellen"
+  },
+  "prompt": "Fülle den evakuierten Behälter mit verschiedenen Leitungsdrücken. Wie hängt die Endtemperatur vom Leitungsdruck ab?",
+  "options": [
+   "steigt mit dem Druck",
+   "sinkt mit dem Druck",
+   "gar nicht, nur von $\\kappa$ und $T_{zu}$",
+   "linear mit dem Druck"
+  ],
+  "correct": 2,
+  "explain": "$T_2 = \\kappa\\,T_{zu}$, unabhängig von Druck und Volumen.",
+  "ref": "V5 · Kap. 3.7",
+  "chapter": "k3"
+ }
+]

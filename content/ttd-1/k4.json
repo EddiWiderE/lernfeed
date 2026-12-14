@@ -1,0 +1,333 @@
+[
+ {
+  "id": "ttd1-k4-idealgas",
+  "type": "explain",
+  "title": "Ideales Gas",
+  "prompt": "$$pv = RT, \\qquad pV = MRT, \\qquad R = \\frac{R_m}{\\tilde M},\\; R_m = 8314\\,\\frac{\\mathrm{J}}{\\mathrm{kmol\\,K}}$$\nIdeal heißt: Moleküle weit voneinander entfernt, keine Kräfte zwischen ihnen. Reale Gase nähern sich bei geringer Dichte dem idealen Gas an.\nBeim idealen Gas hängen $u$ und $h$ **nur von $T$** ab (Joulescher Überströmversuch).",
+  "ref": "V6 · Kap. 4.1",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-r_argon",
+  "type": "numeric",
+  "prompt": "Spezielle Gaskonstante von Argon ($\\tilde M = 39{,}95\\,\\mathrm{kg/kmol}$)?",
+  "value": 208.110138,
+  "unit": "J/(kg\\,K)",
+  "tol": 0.01,
+  "explain": "$R = R_m/\\tilde M = 8314/39{,}95 = 208{,}1\\,\\mathrm{J/(kg\\,K)}$",
+  "ref": "VÜ 2 · A1",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-masse_argon",
+  "type": "numeric",
+  "given": "Behälter $V = 2{,}4\\,\\mathrm{m^3}$ mit Argon ($R = 208{,}1\\,\\mathrm{J/(kg\\,K)}$) bei $75\\,\\mathrm{kPa}$ und $300\\,\\mathrm{K}$.",
+  "prompt": "Masse des Argons? (in kg)",
+  "value": 2.883089,
+  "unit": "kg",
+  "tol": 0.01,
+  "explain": "$M = \\frac{pV}{RT} = \\frac{75\\,000 \\cdot 2{,}4}{208{,}1 \\cdot 300}\\,\\mathrm{kg} = 2{,}883\\,\\mathrm{kg}$",
+  "ref": "VÜ 2 · A1",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-cv",
+  "type": "formula",
+  "prompt": "Ideales Gas: $c_v = \\;?$",
+  "options": [
+   "$\\frac{R}{\\kappa - 1}$",
+   "$\\frac{\\kappa R}{\\kappa - 1}$",
+   "$\\kappa R$",
+   "$\\frac{R}{\\kappa}$"
+  ],
+  "correct": 0,
+  "explain": "Mit $c_p - c_v = R$ und $\\kappa = c_p/c_v$. Daraus $c_p = \\frac{\\kappa R}{\\kappa - 1}$.",
+  "ref": "V6 · Kap. 4.2",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-cp_luft",
+  "type": "numeric",
+  "prompt": "$c_p$ von Luft mit $R = 287\\,\\mathrm{J/(kg\\,K)}$ und $\\kappa = 1{,}4$?",
+  "value": 1004.5,
+  "unit": "J/(kg\\,K)",
+  "tol": 0.01,
+  "explain": "$c_p = \\frac{\\kappa R}{\\kappa - 1} = \\frac{1{,}4 \\cdot 287}{0{,}4} = 1004{,}5\\,\\mathrm{J/(kg\\,K)}$",
+  "ref": "V6",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-kappa",
+  "type": "mc",
+  "prompt": "Welchen Isentropenexponenten hat ein **einatomiges** Gas (He, Ar)?",
+  "options": [
+   "$1{,}33$",
+   "$1{,}40$",
+   "$1{,}67$",
+   "$2{,}00$"
+  ],
+  "correct": 2,
+  "explain": "$\\kappa = \\frac{f + 2}{f}$ mit $f = 3$ Freiheitsgraden: $5/3 = 1{,}67$. Zweiatomig ($f = 5$): $1{,}40$, gewinkelt mehratomig ($f = 6$): $1{,}33$.",
+  "ref": "V6 · Kap. 4.2.1",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-kappa_f",
+  "type": "formula",
+  "prompt": "Isentropenexponent aus der Zahl der Freiheitsgrade $f$: $\\kappa = \\;?$",
+  "options": [
+   "$\\frac{f}{f + 2}$",
+   "$\\frac{f + 2}{f}$",
+   "$\\frac{f + 1}{f}$",
+   "$\\frac{2f}{f + 2}$"
+  ],
+  "correct": 1,
+  "ref": "V6",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-joule",
+  "type": "flash",
+  "prompt": "Was zeigt der **Joulesche Überströmversuch**?",
+  "answer": "Adiabate Expansion eines Gases ins Vakuum: Die Temperatur bleibt gleich. Also hängt $u$ beim idealen Gas nur von $T$ ab, wegen $h = u + RT$ auch $h$.",
+  "ref": "V6 · Kap. 4.2.1",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-normvolumen",
+  "type": "mc",
+  "prompt": "Welches Volumen nimmt 1 kmol eines idealen Gases im **Normzustand** ein?",
+  "options": [
+   "$1\\,\\mathrm{m^3}$",
+   "$8{,}314\\,\\mathrm{m^3}$",
+   "$22{,}4\\,\\mathrm{m^3}$",
+   "$24{,}5\\,\\mathrm{m^3}$"
+  ],
+  "correct": 2,
+  "explain": "Normzustand: $0\\,{}^\\circ\\mathrm{C}$ und $1{,}01325\\,\\mathrm{bar}$.",
+  "ref": "V6 · Kap. 4.1",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-mittel_cp",
+  "type": "formula",
+  "prompt": "Mittlere Wärmekapazität zwischen $t_1$ und $t_2$ aus Tabellenwerten ab $0\\,{}^\\circ\\mathrm{C}$:\n$[c_p]_{t_1}^{t_2} = \\;?$",
+  "options": [
+   "$\\frac{[c_p]_0^{t_2}\\,t_2 - [c_p]_0^{t_1}\\,t_1}{t_2 - t_1}$",
+   "$\\frac{[c_p]_0^{t_2} + [c_p]_0^{t_1}}{2}$",
+   "$[c_p]_0^{t_2} - [c_p]_0^{t_1}$",
+   "$\\frac{[c_p]_0^{t_2}\\,t_1 - [c_p]_0^{t_1}\\,t_2}{t_2 - t_1}$"
+  ],
+  "correct": 0,
+  "explain": "Nicht einfach mitteln: Die Tabellenwerte sind Integralmittel ab $0\\,{}^\\circ\\mathrm{C}$.",
+  "ref": "V6 · Kap. 4.2.2",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-inkompressibel",
+  "type": "explain",
+  "title": "Inkompressible Stoffe",
+  "prompt": "Inkompressibel: $v = $ konst. (z. B. flüssiges Wasser). Dann ist $c_p = c_v = c$ und\n$$\\mathrm{d}u = c\\,\\mathrm{d}T, \\qquad \\mathrm{d}h = c\\,\\mathrm{d}T + v\\,\\mathrm{d}p$$\nGerechnet wird immer mit **Differenzen**. Absolute Werte gibt es nur bezogen auf einen frei wählbaren Bezugspunkt.",
+  "ref": "V7 · Kap. 4.2.3",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-zustandsaenderungen",
+  "type": "explain",
+  "title": "Zustandsänderungen idealer Gase",
+  "prompt": "Polytrope $pv^n = $ konst. mit den Sonderfällen\n- $n = 0$: isobar\n- $n = 1$: isotherm\n- $n = \\kappa$: isentrop (adiabat und reibungsfrei)\n- $n \\to \\infty$: isochor\n$$\\frac{T_2}{T_1} = \\left(\\frac{p_2}{p_1}\\right)^{\\frac{n-1}{n}} = \\left(\\frac{v_1}{v_2}\\right)^{n-1}$$",
+  "img": "figs/f_zustand.png",
+  "ref": "V7 · Kap. 4.3",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-isochor_lv",
+  "type": "mc",
+  "prompt": "Bei welcher Zustandsänderung ist die **Volumenänderungsarbeit null**?",
+  "options": [
+   "isobar",
+   "isotherm",
+   "isochor",
+   "isentrop"
+  ],
+  "correct": 2,
+  "explain": "$\\mathrm{d}V = 0 \\Rightarrow L_V = 0$, also $Q = \\Delta U$.",
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-isotherm_q",
+  "type": "mc",
+  "prompt": "Isotherme Zustandsänderung eines idealen Gases. Was gilt?",
+  "options": [
+   "$Q = 0$",
+   "$Q = -L_{V}$",
+   "$Q = \\Delta H$",
+   "$L_V = 0$"
+  ],
+  "correct": 1,
+  "explain": "Beim idealen Gas ist $\\Delta U = M c_v \\Delta T = 0$, also $Q + L_V = 0$.",
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-n_isochor",
+  "type": "mc",
+  "prompt": "Welcher Polytropenexponent beschreibt die **Isochore**?",
+  "options": [
+   "$n = 0$",
+   "$n = 1$",
+   "$n = \\kappa$",
+   "$n \\to \\infty$"
+  ],
+  "correct": 3,
+  "explain": "Aus $pv^n = $ konst. folgt für $n \\to \\infty$: $v = $ konst.",
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-isentrope",
+  "type": "formula",
+  "prompt": "Isentrope eines idealen Gases: $\\frac{T_2}{T_1} = \\;?$",
+  "options": [
+   "$\\left(\\frac{p_2}{p_1}\\right)^{\\frac{\\kappa - 1}{\\kappa}}$",
+   "$\\left(\\frac{p_2}{p_1}\\right)^{\\frac{\\kappa}{\\kappa - 1}}$",
+   "$\\left(\\frac{p_1}{p_2}\\right)^{\\frac{\\kappa - 1}{\\kappa}}$",
+   "$\\left(\\frac{v_2}{v_1}\\right)^{\\kappa - 1}$"
+  ],
+  "correct": 0,
+  "explain": "Gleichwertig: $\\frac{T_2}{T_1} = \\left(\\frac{v_1}{v_2}\\right)^{\\kappa - 1}$.",
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-steiler",
+  "type": "mc",
+  "prompt": "Im p,v-Diagramm verlaufen Isotherme und Isentrope durch denselben Punkt. Was gilt?",
+  "options": [
+   "Die Isotherme ist steiler",
+   "Die Isentrope ist um den Faktor $\\kappa$ steiler",
+   "Beide gleich steil",
+   "Die Isentrope ist waagrecht"
+  ],
+  "correct": 1,
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-ts_kurven",
+  "type": "diagram",
+  "prompt": "Welche Aussage über das **T,s-Diagramm** (rechts) stimmt?",
+  "options": [
+   "Die Isentrope ist waagrecht",
+   "Die Isotherme ist senkrecht",
+   "Die Isochore ist steiler als die Isobare",
+   "Isobare und Isochore fallen zusammen"
+  ],
+  "correct": 2,
+  "explain": "Steigungen: Isochore $T/c_v$, Isobare $T/c_p$. Wegen $c_v < c_p$ ist die Isochore steiler. Isotherme waagrecht, Isentrope senkrecht.",
+  "ref": "V7 · V10",
+  "img": "figs/f_zustand.png",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-isentrop_t2",
+  "type": "numeric",
+  "given": "Luft ($\\kappa = 1{,}4$, ideales Gas) wird isentrop von $1\\,\\mathrm{bar}$, $300\\,\\mathrm{K}$ auf $8\\,\\mathrm{bar}$ verdichtet.",
+  "prompt": "Endtemperatur $T_2$?",
+  "value": 543.434199,
+  "unit": "K",
+  "tol": 0.01,
+  "explain": "$T_2 = T_1 \\left(\\frac{p_2}{p_1}\\right)^{\\frac{\\kappa-1}{\\kappa}} = 300 \\cdot 8^{0{,}2857}\\,\\mathrm{K} = 543{,}4\\,\\mathrm{K}$",
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-polytrop_t2",
+  "type": "numeric",
+  "given": "Luft: $1\\,\\mathrm{bar}$, $283\\,\\mathrm{K}$ wird polytrop mit $n = 1{,}78$ auf $22\\,\\mathrm{bar}$ verdichtet.",
+  "prompt": "Endtemperatur $T_2$?",
+  "value": 1096.576844,
+  "unit": "K",
+  "tol": 0.01,
+  "explain": "$T_2 = 283 \\cdot 22^{0{,}78/1{,}78}\\,\\mathrm{K} = 1096{,}6\\,\\mathrm{K}$",
+  "ref": "GÜ 3 · A7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-polytrop_n",
+  "type": "mc",
+  "prompt": "Luft ($\\kappa = 1{,}4$) wird polytrop verdichtet, **dabei wird Wärme zugeführt**. Welches $n$ ist möglich?",
+  "options": [
+   "$n = 1{,}26$",
+   "$n = 1{,}40$",
+   "$n = 1{,}78$",
+   "alle drei"
+  ],
+  "correct": 2,
+  "explain": "$1 < n < \\kappa$ bei Verdichtung heißt Wärmeabfuhr, $n = \\kappa$ ist adiabat. Nur für $n > \\kappa$ wird bei Verdichtung Wärme zugeführt.",
+  "ref": "GÜ 3 · A7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-kreis_t2",
+  "type": "numeric",
+  "given": "Kreisprozess mit Luft: $1 \\to 2$ isochor auf $5\\,\\mathrm{bar}$, $2 \\to 3$ isentrop auf $1\\,\\mathrm{bar}$, $3 \\to 1$ isotherm bei $300\\,\\mathrm{K}$ ($\\kappa = 1{,}4$).",
+  "prompt": "Temperatur $T_2$?",
+  "value": 475.145883,
+  "unit": "K",
+  "tol": 0.01,
+  "explain": "Rückwärts von 3: $T_2 = T_3 \\left(\\frac{p_2}{p_3}\\right)^{\\frac{\\kappa-1}{\\kappa}} = 300 \\cdot 5^{0{,}2857}\\,\\mathrm{K} = 475{,}1\\,\\mathrm{K}$",
+  "hint": "Zustand 3 ist bekannt: $T_3 = T_1 = 300\\,\\mathrm{K}$, $p_3 = 1\\,\\mathrm{bar}$.",
+  "ref": "GÜ 2 · A5",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-stirling",
+  "type": "numeric",
+  "given": "Stirling-Prozess mit idealem Regenerator zwischen $t_{min} = 5\\,{}^\\circ\\mathrm{C}$ und $t_{max} = 180\\,{}^\\circ\\mathrm{C}$.",
+  "prompt": "Thermischer Wirkungsgrad?",
+  "value": 0.386186,
+  "unit": "",
+  "tol": 0.01,
+  "explain": "Mit idealem Regenerator wird Wärme nur bei $T_{max}$ und $T_{min}$ getauscht: $\\eta = 1 - \\frac{278{,}15}{453{,}15} = 0{,}386$ (Carnot).",
+  "ref": "VÜ 3",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-sim_zustand",
+  "type": "sim",
+  "sim": {
+   "mode": "zustand"
+  },
+  "prompt": "Schau dir die vier Sonderfälle im **T,s-Diagramm** an. Welche Linie verläuft **senkrecht**?",
+  "options": [
+   "Isobare",
+   "Isochore",
+   "Isotherme",
+   "Isentrope"
+  ],
+  "correct": 3,
+  "explain": "Isentrop heißt $s = $ konst. Die Isotherme ist waagrecht.",
+  "ref": "V7",
+  "chapter": "k4"
+ },
+ {
+  "id": "ttd1-k4-sim_kreis",
+  "type": "sim",
+  "sim": {
+   "mode": "kreisprozess"
+  },
+  "prompt": "Bei einem rechtsläufigen Kreisprozess im p,V-Diagramm: Was ist die **umschlossene Fläche**?",
+  "options": [
+   "die zugeführte Wärme",
+   "die netto abgegebene Arbeit",
+   "die Entropieproduktion",
+   "die innere Energie"
+  ],
+  "correct": 1,
+  "explain": "Über den ganzen Kreis ist $\\Delta U = 0$, also $\\sum Q = -\\sum L$.",
+  "ref": "Kap. 4.3",
+  "chapter": "k4"
+ }
+]

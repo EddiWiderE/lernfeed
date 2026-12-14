@@ -1,0 +1,120 @@
+[
+ {
+  "id": "ttd1-k7-nassdampf",
+  "type": "explain",
+  "title": "Verdampfen und Kondensieren",
+  "prompt": "Isobare Verdampfung von Wasser: Flüssigkeit erwärmt sich bis zur Siedetemperatur (erste Blase), verdampft im **Nassdampfgebiet** bei konstanter Temperatur (bis zum letzten Tropfen) und wird danach als **überhitzter Dampf** weiter erwärmt.\nSiedelinie (Index $'$) und Taulinie (Index $''$) treffen sich im **kritischen Punkt K**.",
+  "img": "figs/f_dampf.png",
+  "ref": "V13 · Kap. 7.1",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-index",
+  "type": "mc",
+  "prompt": "Welcher Index kennzeichnet **gesättigten Dampf** (auf der Taulinie)?",
+  "options": [
+   "$'$",
+   "$''$",
+   "$^*$",
+   "$_0$"
+  ],
+  "correct": 1,
+  "explain": "Siedende Flüssigkeit: $'$ (Siedelinie), gesättigter Dampf: $''$ (Taulinie).",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-nassdampf_def",
+  "type": "flash",
+  "prompt": "Was ist **Nassdampf**?",
+  "answer": "Ein Gemisch aus siedender Flüssigkeit ($'$) und gesättigtem Dampf ($''$) im Gleichgewicht. Druck und Temperatur sind dabei gekoppelt (Dampfdruckkurve).",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-dampfgehalt",
+  "type": "formula",
+  "prompt": "Dampfgehalt: $x = \\;?$",
+  "options": [
+   "$\\frac{M''}{M' + M''}$",
+   "$\\frac{M'}{M' + M''}$",
+   "$\\frac{M''}{M'}$",
+   "$\\frac{V''}{V' + V''}$"
+  ],
+  "correct": 0,
+  "explain": "$x = 0$: siedende Flüssigkeit, $x = 1$: gesättigter Dampf.",
+  "ref": "V13–V14",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-isobare_tv",
+  "type": "mc",
+  "prompt": "Wie verlaufen Isobaren im **Nassdampfgebiet** im T,v-Diagramm?",
+  "options": [
+   "steigend",
+   "fallend",
+   "waagrecht",
+   "senkrecht"
+  ],
+  "correct": 2,
+  "explain": "Druck **und** Temperatur bleiben beim Verdampfen konstant.",
+  "ref": "V13 · Abb. 13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-kritisch",
+  "type": "mc",
+  "prompt": "Wo liegt der **kritische Punkt** von Wasser ungefähr?",
+  "options": [
+   "$100\\,{}^\\circ\\mathrm{C}$, $1\\,\\mathrm{bar}$",
+   "$374\\,{}^\\circ\\mathrm{C}$, $221\\,\\mathrm{bar}$",
+   "$0{,}01\\,{}^\\circ\\mathrm{C}$, $6\\,\\mathrm{mbar}$",
+   "$550\\,{}^\\circ\\mathrm{C}$, $100\\,\\mathrm{bar}$"
+  ],
+  "correct": 1,
+  "explain": "Oberhalb davon gibt es keine Unterscheidung zwischen flüssig und gasförmig (überkritisches Fluid). $0{,}01\\,{}^\\circ\\mathrm{C}$ ist der Tripelpunkt.",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-pt",
+  "type": "mc",
+  "prompt": "Was wird im **p,t-Diagramm** aus Siede- und Taulinie?",
+  "options": [
+   "zwei parallele Linien",
+   "die Dampfdruckkurve",
+   "der kritische Punkt",
+   "die Tripellinie"
+  ],
+  "correct": 1,
+  "explain": "Sie fallen zur Dampfdruckkurve zusammen, die Tripellinie wird zum Tripelpunkt.",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-phase",
+  "type": "flash",
+  "prompt": "Was ist eine **Phase**?",
+  "answer": "Ein homogenes Teilsystem, in dem im Gleichgewicht alle intensiven Größen gleich sind. Im Reinstoff meist ein Aggregatzustand, im Mehrstoffsystem können zwei Phasen denselben Aggregatzustand haben (Öl und Wasser).",
+  "ref": "V13",
+  "chapter": "k7"
+ },
+ {
+  "id": "ttd1-k7-sim_nassdampf",
+  "type": "sim",
+  "sim": {
+   "mode": "nassdampf"
+  },
+  "prompt": "Erhöhe den Druck in Richtung kritischer Punkt. Was passiert mit der Verdampfungsenthalpie $h'' - h'$?",
+  "options": [
+   "steigt",
+   "sinkt und wird im kritischen Punkt null",
+   "bleibt konstant",
+   "wird negativ"
+  ],
+  "correct": 1,
+  "explain": "Siede- und Taulinie laufen im kritischen Punkt zusammen.",
+  "ref": "V13",
+  "chapter": "k7"
+ }
+]
